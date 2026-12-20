@@ -51,6 +51,12 @@ const listingLimiter = rateLimit({
   message: { error: 'AI 上架请求过于频繁，请稍后再试' },
 });
 
+const adminLimiter = rateLimit({
+  windowMs: 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false,
+  skip: () => config.env === 'test',
+  message: { error: '请求过于频繁，请稍后再试' },
+});
+router.use(adminLimiter);
 router.use(authRequired, adminRequired);
 
 function viewer(req) {
