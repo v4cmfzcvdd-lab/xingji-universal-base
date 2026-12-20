@@ -297,7 +297,7 @@ MCP 只暴露**只读经营数据 + AI 定制开发闭环**，没有商品 / 活
 - 参与本项目即表示同意遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 - **发现安全漏洞请不要公开提交 Issue**，请按 [SECURITY.md](SECURITY.md) 使用 GitHub 私有漏洞报告；工程安全设计见 [docs/SECURITY.md](docs/SECURITY.md)。
 - 获取帮助与常见问题见 [SUPPORT.md](SUPPORT.md)。
-- 本项目采用 **Apache License 2.0**，见 [LICENSE](LICENSE)。Copyright 2026 Xingji Contributors（见 [NOTICE](NOTICE)）。
+- 本项目采用 **Apache License 2.0**，见 [LICENSE](LICENSE)。Copyright 2026 金辰厚土（笔名）（见 [NOTICE](NOTICE)）。
 
 ## 已知限制
 

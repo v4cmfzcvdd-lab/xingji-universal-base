@@ -89,4 +89,4 @@ On Node 20.18 the v0.1.0 repository currently passes **65 tests** and the build.
 
 ## License
 
-[Apache License 2.0](LICENSE) — Copyright 2026 Xingji Contributors (see [NOTICE](NOTICE)).
+[Apache License 2.0](LICENSE) — Copyright 2026 金辰厚土（笔名） (see [NOTICE](NOTICE)).
