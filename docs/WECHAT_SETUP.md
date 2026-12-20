@@ -64,11 +64,10 @@ WECHAT_CI_PRIVATE_KEY_PATH=/etc/xingji/private.wx.key
 # 可选：WECHAT_CI_PROJECT_PATH=/srv/xingji/miniprogram
 # 可选：WECHAT_CI_ROBOT=1
 ```
-并在服务器上安装 `miniprogram-ci`（本项目放在 server 的 devDependencies 以避免生产依赖审计引入其旧版传递依赖）：
+`miniprogram-ci` 不随仓库默认安装，以避免其旧版传递依赖进入依赖审计。需要真实上传时，在服务器按需安装并关注安全公告：
 ```bash
 cd /srv/xingji
-npm install --no-save miniprogram-ci@2.1.31
-# 或：npm install -D -w server miniprogram-ci@2.1.31
+npm install --no-save -w server miniprogram-ci@2.1.48
 ```
 > `releaseModeInfo.wechatCi.ciInstalled` 会检测依赖是否可用；发布页的检查清单也会显式提示缺失项。`npm ci --omit=dev` 后若未额外安装，发布任务会失败并给出明确错误，不会伪装成功。
 

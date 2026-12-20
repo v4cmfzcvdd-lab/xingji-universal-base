@@ -230,7 +230,7 @@ export async function runReleasePipeline(jobId) {
     try {
       ci = await import('miniprogram-ci');
     } catch {
-      throw new Error('未安装 miniprogram-ci，请先在 server 目录执行：npm install miniprogram-ci');
+      throw new Error('未安装 miniprogram-ci；如需真实上传，请按 docs/WECHAT_SETUP.md 执行：npm install --no-save -w server miniprogram-ci@2.1.48');
     }
     const apiBaseUrl = String(config.miniprogram?.apiBaseUrl || config.publicBaseUrl || '').replace(/\/+$/, '');
     const uploadResult = await withMiniRuntimeConfig(projectPath, apiBaseUrl, async () => {

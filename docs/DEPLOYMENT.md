@@ -44,15 +44,15 @@ npm ci        # 或 npm install（如无 package-lock 时）
 # 构建 H5
 npm run build
 
-# 生产依赖裁剪（保留 devDependencies 中的 miniprogram-ci 需要另行安装）
+# 生产依赖裁剪（移除 Vite/TypeScript 等构建依赖）
 npm prune --omit=dev
-# 若使用真实微信 CI 上传（RELEASE_MODE=wechat-ci），额外安装：
-npm install --no-save miniprogram-ci@2.1.31
+# 若使用真实微信 CI 上传（RELEASE_MODE=wechat-ci），额外安装（不写入 package.json）：
+npm install --no-save -w server miniprogram-ci@2.1.48
 ```
 
 > 注意：
 > - `npm prune --omit=dev` 会移除 Vite/TypeScript 等构建依赖；之后只需更新 H5 时需重新 `npm ci` 构建。
-> - `miniprogram-ci` 放在 `server` 的 devDependencies 是为了让生产依赖漏洞审计保持干净（它的传递依赖较旧）。生产启用真实上传时请按上面方式单独安装，并关注其安全公告。
+> - `miniprogram-ci` 及其旧版传递依赖不随默认安装，生产启用真实上传时请按上面方式单独安装并关注其安全公告。
 > - 如 `npm` 缓存目录属主异常：`npm_config_cache=/tmp/xingji-npm-cache npm ci`。
 
 ### 配置生产环境变量
