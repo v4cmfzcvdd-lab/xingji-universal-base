@@ -23,7 +23,14 @@ export function createApp() {
   if (config.env === 'production') app.set('trust proxy', 1);
 
   app.use(helmet({
-    contentSecurityPolicy: false,
+    // Keep Helmet's default CSP, but allow the app's image previews (blob:) and
+    // product photos (https:), plus the Vite dev websocket during development.
+    contentSecurityPolicy: {
+      directives: {
+        'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+        'connect-src': ["'self'", 'ws:', 'wss:'],
+      },
+    },
     crossOriginEmbedderPolicy: false,
     crossOriginResourcePolicy: false,
   }));
@@ -113,7 +120,7 @@ export function createApp() {
     else if (error.code === 'SQLITE_BUSY') { status = 503; message = '系统繁忙，请稍后再试'; }
     if (status >= 500) {
       // eslint-disable-next-line no-console
-      console.error(`[error] ${req.method} ${req.originalUrl} -> ${status}:`, error.message);
+      console.error('[error] %s %s -> %s:', req.method, req.originalUrl, status, error.message);
       if (config.isProd) message = '服务器开小差了，请稍后再试';
     }
     if (res.headersSent) return next(error);
