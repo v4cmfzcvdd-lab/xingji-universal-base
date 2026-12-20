@@ -1,0 +1,182 @@
+<view class="product-page page">
+  <view wx:if="{{loading}}" class="loading-panel">
+    <view class="spinner"></view>
+    <text>正在打开这件好物…</text>
+  </view>
+  <view wx:elif="{{error}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadProduct">重新加载</button>
+  </view>
+
+  <block wx:elif="{{product}}">
+    <!-- Hero image -->
+    <view class="p-hero" style="{{product.heroStyle}}">
+      <view class="p-hero-glow"></view>
+      <view class="p-hero-img-wrap">
+        <image class="p-hero-img" src="{{product.imageUrl}}" mode="aspectFill" bindtap="copyLink"></image>
+      </view>
+      <view class="p-hero-badge" wx:if="{{product.heroBadge}}">
+        <text class="p-hero-badge-icon">✦</text><text>{{product.heroBadge}}</text>
+      </view>
+    </view>
+
+    <!-- Info sheet -->
+    <view class="p-sheet">
+      <text class="p-title">{{product.title}}</text>
+      <text class="p-sub">{{product.subtitle}}</text>
+      <view class="p-tags" wx:if="{{product.tags.length}}">
+        <text class="tag" wx:for="{{product.tags}}" wx:key="*this">#{{item}}</text>
+      </view>
+      <view class="p-price-row">
+        <view class="p-price-line">
+          <text class="p-price">{{product.priceText}}</text>
+          <text class="p-market" wx:if="{{product.marketText}}">{{product.marketText}}</text>
+          <text class="p-save" wx:if="{{product.savingText}}">省 {{product.savingText}}</text>
+        </view>
+        <text class="p-sales">已售 {{product.sales}} · 库存 {{product.stock}}</text>
+      </view>
+      <view class="p-perks">
+        <text><text class="perk-icon">🛡️</text>正品保障</text>
+        <text><text class="perk-icon">🚚</text>{{shippingPerk || '运费优惠'}}</text>
+        <text><text class="perk-icon">🔄</text>7 天无理由</text>
+      </view>
+      <text class="p-desc">{{product.description}}</text>
+    </view>
+
+    <!-- Selling points -->
+    <view class="p-points" wx:if="{{product.points.length}}">
+      <view class="p-point" wx:for="{{product.points}}" wx:key="index">
+        <view class="p-point-icon">✦</view>
+        <text class="p-point-title">{{item.title}}</text>
+        <text class="p-point-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- Detail design sections -->
+    <block wx:for="{{product.sections}}" wx:key="index" wx:for-item="section">
+      <view class="p-section p-story" wx:if="{{section.type === 'imageText'}}">
+        <text class="p-kicker" wx:if="{{section.kicker}}">{{section.kicker}}</text>
+        <text class="p-section-title">{{section.title}}</text>
+        <text class="p-section-text">{{section.text}}</text>
+        <view class="p-bullets" wx:if="{{section.bullets && section.bullets.length}}">
+          <view class="p-bullet" wx:for="{{section.bullets}}" wx:key="*this" wx:for-item="bullet">
+            <view class="p-bullet-dot"></view><text>{{bullet}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="p-section" wx:elif="{{section.type === 'highlights'}}">
+        <text class="p-section-title p-section-title-center">{{section.title}}</text>
+        <view class="p-highlight" wx:for="{{section.items}}" wx:key="index" wx:for-item="item">
+          <view class="p-highlight-num">0{{index + 1}}</view>
+          <view class="p-highlight-copy">
+            <text class="p-highlight-title">{{item.title}}</text>
+            <text class="p-highlight-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="p-section" wx:elif="{{section.type === 'specs'}}">
+        <text class="p-section-title p-section-title-center">{{section.title}}</text>
+        <view class="p-specs">
+          <view class="p-spec" wx:for="{{section.items}}" wx:key="index" wx:for-item="item">
+            <text class="p-spec-label">{{item.label}}</text>
+            <text class="p-spec-value">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="p-section" wx:elif="{{section.type === 'quote'}}">
+        <view class="p-quote">
+          <text class="p-quote-mark">“</text>
+          <text class="p-quote-text">{{section.text}}</text>
+          <text class="p-quote-caption" wx:if="{{section.caption}}">— {{section.caption}}</text>
+        </view>
+      </view>
+
+      <view class="p-section" wx:elif="{{section.type === 'faq'}}">
+        <text class="p-section-title">{{section.title}}</text>
+        <view class="p-faq" wx:for="{{section.items}}" wx:key="index" wx:for-item="item">
+          <text class="p-faq-q">Q · {{item.q}}</text>
+          <text class="p-faq-a">{{item.a}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="p-guarantee" wx:if="{{product.guarantee.length}}">
+      <text class="p-guarantee-item" wx:for="{{product.guarantee}}" wx:key="*this">✓ {{item}}</text>
+    </view>
+    <text class="p-footer-note" wx:if="{{product.footerNote}}">{{product.footerNote}}</text>
+
+    <!-- Price comparison -->
+    <view class="p-compare" wx:if="{{product.compare}}">
+      <view class="between">
+        <view>
+          <view class="kicker">PRICE CHECK</view>
+          <view class="section-title">全网比价参考</view>
+        </view>
+        <text class="soft-badge">{{product.compare.sourceLabel}}</text>
+      </view>
+      <view class="p-compare-mine">
+        <view>
+          <text class="p-compare-mine-label">星集优选价</text>
+          <text class="p-compare-mine-price">{{product.priceText}}</text>
+        </view>
+        <text class="p-compare-save" wx:if="{{product.compare.summary.saveText}}">{{product.compare.summary.saveText}}</text>
+      </view>
+      <view class="p-compare-list">
+        <view class="p-compare-row" wx:for="{{product.compare.quotes}}" wx:key="index" data-url="{{item.url}}" bindtap="openCompare">
+          <view class="between">
+            <view class="row">
+              <view class="p-platform p-platform-{{item.platformKey}}">{{item.letter}}</view>
+              <view class="p-compare-info">
+                <text class="p-compare-platform">{{item.platform}}</text>
+                <text class="p-compare-shop">{{item.shopName}}</text>
+              </view>
+            </view>
+            <view class="row">
+              <text class="p-lowest" wx:if="{{item.isLowest}}">参考最低</text>
+              <text class="p-compare-price">{{item.priceText}}</text>
+              <text class="p-compare-link">↗</text>
+            </view>
+          </view>
+          <view class="p-compare-bar"><view class="p-compare-bar-inner" style="width: {{item.widthPct}}%;"></view></view>
+          <text class="p-compare-meta">评分 {{item.rating}} · 月销 {{item.sales}} · {{item.shippingText}}</text>
+        </view>
+      </view>
+      <text class="p-compare-disclaimer">{{product.compare.disclaimer}}</text>
+    </view>
+
+    <!-- Related -->
+    <view class="p-related" wx:if="{{product.related.length}}">
+      <view class="container"><view class="kicker">YOU MAY ALSO LIKE</view><view class="section-title">看了又看</view></view>
+      <scroll-view class="p-related-scroll" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+        <view class="p-related-row">
+          <view class="p-related-card" wx:for="{{product.related}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+            <image class="p-related-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="true"></image>
+            <text class="p-related-title">{{item.title}}</text>
+            <text class="p-related-price">{{item.priceText}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="footnote">支付由微信支付提供，订单以支付成功回调为准</view>
+
+    <!-- Bottom action bar -->
+    <view class="p-action-bar">
+      <view class="p-cart-btn" bindtap="goCart">
+        <text class="p-cart-icon">🛒</text>
+        <text class="p-cart-label">购物车</text>
+        <text class="badge p-cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
+      </view>
+      <view class="p-qty">
+        <view class="p-qty-btn {{qty <= 1 ? 'p-qty-disabled' : ''}}" bindtap="decreaseQty">−</view>
+        <text class="p-qty-num">{{qty}}</text>
+        <view class="p-qty-btn {{qty >= product.stock ? 'p-qty-disabled' : ''}}" bindtap="increaseQty">+</view>
+      </view>
+      <button class="btn btn-soft p-action-btn" disabled="{{product.soldOut}}" bindtap="addCart">加入购物车</button>
+      <button class="btn btn-primary p-action-btn p-action-btn-primary" disabled="{{product.soldOut}}" bindtap="buyNow">{{product.soldOut ? '已售罄' : '立即购买'}}</button>
+    </view>
+  </block>
+</view>

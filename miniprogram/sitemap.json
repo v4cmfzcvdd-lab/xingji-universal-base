@@ -1,0 +1,13 @@
+{
+  "desc": "星集优选小程序页面索引配置",
+  "rules": [
+    { "action": "allow", "page": "pages/index/index" },
+    { "action": "allow", "page": "pages/product/product" },
+    { "action": "allow", "page": "pages/activities/activities" },
+    { "action": "allow", "page": "pages/activity/activity" },
+    { "action": "disallow", "page": "pages/admin/login/login" },
+    { "action": "disallow", "page": "pages/admin/home/home" },
+    { "action": "disallow", "page": "pages/admin/listing/listing" },
+    { "action": "disallow", "page": "*" }
+  ]
+}

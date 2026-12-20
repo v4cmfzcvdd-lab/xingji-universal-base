@@ -1,0 +1,131 @@
+<view class="home-page page">
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero-orb hero-orb-one"></view>
+    <view class="hero-orb hero-orb-two"></view>
+    <view class="hero-top">
+      <view class="brand-row">
+        <view class="brand-mark">✦</view>
+        <view class="brand-text">
+          <text class="brand-name">星集优选</text>
+          <text class="brand-en">XINGJI SELECT</text>
+        </view>
+      </view>
+      <view class="live-pill"><view class="live-dot"></view><text>AI 店长在线</text></view>
+    </view>
+    <view class="hero-copy">
+      <text class="hero-eyebrow">AI SHOPKEEPER · 24H ON DUTY</text>
+      <view class="hero-title">
+        <text>AI 店长全天候在岗</text>
+        <view><text class="hero-highlight">好物与好价</text><text>，</text></view>
+        <text>一起带给你</text>
+      </view>
+      <text class="hero-sub">会选品、会比价、会做活动的商城，每一件都认真挑过。</text>
+      <view class="hero-pills">
+        <text>AI 智能上架</text><text>多平台比价</text><text>玩法持续上新</text>
+      </view>
+    </view>
+    <view class="hero-cards" wx:if="{{heroProducts.length}}">
+      <view class="hero-card hero-card-a" wx:for="{{heroProducts}}" wx:key="id">
+        <image class="hero-card-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="true"></image>
+        <text class="hero-card-tag">{{item.firstTag || '今日精选'}}</text>
+        <text class="hero-card-price">{{item.priceText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Search -->
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input class="search-input" value="{{keyword}}" bindinput="onSearchInput" placeholder="搜索好物、品牌或功效" placeholder-class="placeholder" confirm-type="search" />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearSearch">清除</text>
+    </view>
+  </view>
+
+  <!-- Categories -->
+  <scroll-view class="category-scroll" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+    <view class="category-row">
+      <view wx:for="{{categories}}" wx:key="key" class="category-chip {{activeCategory === item.key ? 'category-active' : ''}}" data-key="{{item.key}}" bindtap="selectCategory">
+        <text class="category-emoji">{{item.emoji}}</text><text>{{item.key}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Loading / Error -->
+  <view wx:if="{{loading}}" class="loading-panel">
+    <view class="spinner"></view>
+    <text>AI 店长正在整理货架…</text>
+  </view>
+  <view wx:elif="{{error}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadData">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <!-- Activities -->
+    <view class="section container" wx:if="{{activities.length}}">
+      <view class="section-head">
+        <view>
+          <view class="kicker">PLAY &amp; SAVE</view>
+          <view class="section-title">活动中心</view>
+        </view>
+        <text class="section-more" bindtap="goActivities">全部活动 ›</text>
+      </view>
+      <scroll-view class="activity-scroll" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+        <view class="activity-row">
+          <view class="activity-card" wx:for="{{activities}}" wx:key="id" style="{{item.gradient}}" data-id="{{item.id}}" bindtap="goActivity">
+            <view class="activity-top"><text class="activity-emoji">{{item.emoji}}</text><text class="activity-arrow">↗</text></view>
+            <text class="activity-name">{{item.name}}</text>
+            <text class="activity-teaser">{{item.teaser}}</text>
+            <view class="activity-go">立即参与</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Products -->
+    <view class="section container">
+      <view class="section-head">
+        <view>
+          <view class="kicker">CURATED FOR YOU</view>
+          <view class="section-title">今日精选<text class="small">{{filtered.length}} 件</text></view>
+        </view>
+      </view>
+      <view class="product-grid" wx:if="{{filtered.length}}">
+        <view class="product-card" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+          <view class="product-media">
+            <image class="product-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="true"></image>
+            <text class="product-tag" wx:if="{{item.firstTag}}">{{item.firstTag}}</text>
+            <view class="product-soldout" wx:if="{{item.soldOut}}">已售罄</view>
+            <view class="add-btn" data-id="{{item.id}}" catchtap="addToCart">+</view>
+          </view>
+          <view class="product-body">
+            <text class="product-title">{{item.title}}</text>
+            <text class="product-sub">{{item.subtitle}}</text>
+            <view class="product-foot">
+              <view class="price-line">
+                <text class="price">{{item.priceText}}</text>
+                <text class="market-price" wx:if="{{item.marketText}}">{{item.marketText}}</text>
+              </view>
+              <text class="sales">已售 {{item.sales}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="empty-emoji">🔍</view>
+        <view class="empty-title">没有找到匹配的好物</view>
+        <view class="empty-desc">换个关键词，或者看看其他分类吧。</view>
+        <button class="btn btn-ghost btn-sm" bindtap="resetFilter">清空筛选</button>
+      </view>
+    </view>
+
+    <view class="trust-card">
+      <view class="trust-item"><text class="trust-icon">🛡️</text><text class="trust-title">正品保障</text><text class="trust-desc">来源可溯</text></view>
+      <view class="trust-item"><text class="trust-icon">🔄</text><text class="trust-title">7 天无理由</text><text class="trust-desc">放心买</text></view>
+      <view class="trust-item"><text class="trust-icon">🚚</text><text class="trust-title">48h 发货</text><text class="trust-desc">{{shippingPerk || '运费优惠'}}</text></view>
+    </view>
+    <view class="footnote">星集优选 · AI 店长辅助运营 · 正品保障</view>
+  </block>
+</view>

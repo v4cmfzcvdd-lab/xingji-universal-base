@@ -1,0 +1,93 @@
+<view class="checkout-page page">
+  <view wx:if="{{loading}}" class="loading-panel"><view class="spinner"></view><text>正在核对价格与优惠…</text></view>
+  <view wx:elif="{{error}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadData">重新加载</button>
+  </view>
+  <view wx:elif="{{!items.length}}" class="empty">
+    <view class="empty-emoji">🛍️</view>
+    <view class="empty-title">还没有可结算的商品</view>
+    <view class="empty-desc">先去挑选几件喜欢的好物，再回来结算吧。</view>
+    <button class="btn btn-primary" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <block wx:else>
+    <view class="container checkout-body">
+      <!-- Address -->
+      <view class="card co-card">
+        <view class="co-card-title"><text class="co-card-icon">📍</text><text>收货信息</text></view>
+        <view class="field">
+          <text class="field-label">收货人</text>
+          <input class="input" value="{{form.name}}" data-field="name" bindinput="onFieldInput" placeholder="请输入姓名" placeholder-class="placeholder" maxlength="30" />
+        </view>
+        <view class="field">
+          <text class="field-label">手机号</text>
+          <input class="input" type="number" value="{{form.phone}}" data-field="phone" bindinput="onFieldInput" placeholder="11 位手机号" placeholder-class="placeholder" maxlength="11" />
+        </view>
+        <view class="field">
+          <text class="field-label">收货地址</text>
+          <textarea class="textarea" value="{{form.address}}" data-field="address" bindinput="onFieldInput" placeholder="省 / 市 / 区 / 街道门牌号" placeholder-class="placeholder" maxlength="200" auto-height="true"></textarea>
+        </view>
+        <view class="field co-field-last">
+          <text class="field-label">订单备注<text class="em">选填</text></text>
+          <input class="input" value="{{form.remark}}" data-field="remark" bindinput="onFieldInput" placeholder="例如：工作日送达、需要礼品包装" placeholder-class="placeholder" maxlength="200" />
+        </view>
+      </view>
+
+      <!-- Items -->
+      <view class="card co-card">
+        <view class="co-card-title"><text class="co-card-icon">🛍️</text><text>商品清单</text></view>
+        <view class="co-item" wx:for="{{items}}" wx:key="productId">
+          <image class="co-item-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view class="co-item-info">
+            <text class="co-item-title ellipsis-2">{{item.title}}</text>
+            <text class="co-item-meta">{{item.priceText}} × {{item.qty}}</text>
+          </view>
+          <text class="co-item-line">{{item.lineText}}</text>
+        </view>
+      </view>
+
+      <!-- Coupons -->
+      <view class="card co-card">
+        <view class="between co-card-title-row">
+          <view class="co-card-title"><text class="co-card-icon">🎟️</text><text>优惠券</text></view>
+          <text class="co-card-hint">{{coupons.length ? '可用 ' + coupons.length + ' 张' : '暂无优惠券'}}</text>
+        </view>
+        <view wx:if="{{coupons.length}}">
+          <view class="co-coupon {{selectedCouponId === 0 ? 'co-coupon-selected' : ''}}" data-id="0" bindtap="selectCoupon">
+            <view class="co-radio {{selectedCouponId === 0 ? 'co-radio-on' : ''}}"><text wx:if="{{selectedCouponId === 0}}">✓</text></view>
+            <view class="co-coupon-info"><text class="co-coupon-title">不使用优惠券</text><text class="co-coupon-desc">保留优惠券下次使用</text></view>
+          </view>
+          <view class="co-coupon {{selectedCouponId === item.id ? 'co-coupon-selected' : ''}} {{!item.usable ? 'co-coupon-disabled' : ''}}" wx:for="{{coupons}}" wx:key="id" data-id="{{item.id}}" bindtap="selectCoupon">
+            <view class="co-radio {{selectedCouponId === item.id ? 'co-radio-on' : ''}}"><text wx:if="{{selectedCouponId === item.id}}">✓</text></view>
+            <text class="co-coupon-value">{{item.valueText}}</text>
+            <view class="co-coupon-info">
+              <text class="co-coupon-title">{{item.title}} <text class="co-coupon-kind">{{item.kindLabel}}</text></text>
+              <text class="co-coupon-desc">{{item.minText}} · {{item.expiresText}}{{!item.usable ? ' · 未达门槛' : ''}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="muted" wx:else>去活动中心参与抽奖，有机会获得更多优惠券。</text>
+      </view>
+
+      <!-- Totals -->
+      <view class="card co-card">
+        <view class="between co-total-row"><text>商品小计</text><text>{{subtotalText}}</text></view>
+        <view class="between co-total-row"><text>{{shippingLabel}}</text><text class="{{shippingText === '包邮' ? 'co-free' : ''}}">{{shippingText}}</text></view>
+        <view class="between co-total-row"><text>优惠券抵扣</text><text class="co-discount">{{discountText}}</text></view>
+        <view class="co-total-line"></view>
+        <view class="between co-total-row co-total-grand"><text>应付金额</text><text class="co-total-amount">{{totalText}}</text></view>
+      </view>
+
+      <view class="co-wechat-note">
+        <text class="co-wechat-icon">🛡️</text>
+        <text>将使用**微信支付**完成付款；支付结果以微信支付成功回调为准，未完成支付的订单可在「我的订单」继续支付。</text>
+      </view>
+
+      <button class="btn btn-primary btn-block btn-lg co-pay-btn" disabled="{{submitting}}" bindtap="submit">
+        {{submitting ? '正在支付…' : '确认支付 ' + totalText}}
+      </button>
+      <view class="footnote">下单即表示同意《星集优选购买须知》 · 支持 7 天无理由退换</view>
+    </view>
+  </block>
+</view>

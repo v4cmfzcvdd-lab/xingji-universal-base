@@ -1,0 +1,102 @@
+<view class="admin-home-page page">
+  <!-- Header -->
+  <view class="ah-hero">
+    <view class="ah-orb"></view>
+    <view class="between ah-top">
+      <view class="row">
+        <view class="ah-avatar">{{adminAvatar}}</view>
+        <view class="ah-hello">
+          <text class="ah-hello-sub">星集优选 · AI 管理后台</text>
+          <text class="ah-hello-name">你好，{{adminUser.name || '管理员'}}</text>
+        </view>
+      </view>
+      <text class="ah-logout" bindtap="logout">退出</text>
+    </view>
+    <view class="ah-money-card">
+      <text class="ah-money-label">今日成交额 · {{stats.dayKey}}</text>
+      <text class="ah-money-value">{{stats.gmvText}}</text>
+      <view class="ah-money-row">
+        <view class="ah-money-item"><text class="ah-money-num">{{stats.orders}}</text><text class="ah-money-item-label">支付订单</text></view>
+        <view class="ah-money-divider"></view>
+        <view class="ah-money-item"><text class="ah-money-num">{{stats.visitors}}</text><text class="ah-money-item-label">今日访客</text></view>
+        <view class="ah-money-divider"></view>
+        <view class="ah-money-item"><text class="ah-money-num">{{stats.newMembers}}</text><text class="ah-money-item-label">新增会员</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="container ah-body">
+    <view wx:if="{{error}}" class="ah-error">
+      <text>{{error}}</text><text class="ah-error-retry" bindtap="loadDashboard">重试</text>
+    </view>
+
+    <!-- Quick actions -->
+    <view class="section-head ah-section-head">
+      <view><view class="kicker">AI LISTING</view><view class="section-title">AI 智能上架</view></view>
+      <text class="section-more" bindtap="loadDashboard">刷新数据 ↻</text>
+    </view>
+    <view class="ah-actions">
+      <view class="ah-action ah-action-scan" bindtap="scanListing">
+        <view class="ah-action-icon">▣</view>
+        <text class="ah-action-title">扫码上架</text>
+        <text class="ah-action-desc">扫描商品条码 / 二维码，自动生成详情页与价格</text>
+        <view class="ah-action-go">立即扫码 ›</view>
+      </view>
+      <view class="ah-action ah-action-photo" bindtap="choosePhoto">
+        <view class="ah-action-icon">◎</view>
+        <text class="ah-action-title">拍照上架</text>
+        <text class="ah-action-desc">拍一张商品照片，AI 生成草稿并可选用比价建议价</text>
+        <view class="ah-action-go">拍照 / 相册 ›</view>
+      </view>
+    </view>
+
+    <!-- Release -->
+    <view class="ah-release" bindtap="scanRelease">
+      <view class="ah-release-icon">🚀</view>
+      <view class="ah-release-copy">
+        <text class="ah-release-title">{{releaseBusy ? '正在确认发布…' : '扫码确认小程序发布'}}</text>
+        <text class="ah-release-desc">管理员扫描电脑后台「发布中心」的二维码即可确认上传；微信审核通过后即可使用。</text>
+      </view>
+      <text class="ah-release-arrow">›</text>
+    </view>
+
+    <!-- Ops status -->
+    <view class="section-head ah-section-head">
+      <view><view class="kicker">SECURITY &amp; OPS</view><view class="section-title">店铺安全与库存</view></view>
+      <text class="section-more" bindtap="goShop">查看商城 ›</text>
+    </view>
+    <view class="ah-status-card">
+      <view class="between ah-status-top">
+        <view class="row">
+          <view class="ah-score"><text class="ah-score-num">{{stats.score}}</text><text class="ah-score-label">安全评分</text></view>
+          <view class="ah-status-copy">
+            <text class="ah-status-title">最近一次安全巡检：{{stats.severityText}}</text>
+            <text class="ah-status-desc">{{stats.securitySummary}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="ah-status-split"></view>
+      <view class="between">
+        <view class="ah-status-cell"><text class="ah-status-cell-label">实时看门狗</text><text class="ah-status-cell-value">{{stats.watchdogText}}</text></view>
+        <view class="ah-status-cell"><text class="ah-status-cell-label">库存预警</text><text class="ah-status-cell-value {{stats.lowStock > 0 ? 'ah-warn' : ''}}">{{stats.lowStock}} 款</text></view>
+        <view class="ah-status-cell"><text class="ah-status-cell-label">实物奖品待寄出</text><text class="ah-status-cell-value {{stats.pendingShipments > 0 ? 'ah-warn' : ''}}">{{stats.pendingShipments}} 份</text></view>
+      </view>
+    </view>
+
+    <!-- Bot tip -->
+    <view class="ah-bot-card" bindtap="copyBotInfo">
+      <view class="ah-bot-icon">🤖</view>
+      <view class="ah-bot-copy">
+        <text class="ah-bot-title">在微信里管理商城</text>
+        <text class="ah-bot-desc">绑定的老板微信可直接向 AI 店长发消息：查日报、看库存、调价格、上架商品、开关活动、收安全预警。点击查看说明。</text>
+      </view>
+      <text class="ah-bot-arrow">›</text>
+    </view>
+
+    <view class="footnote">星集优选小程序管理端 · 首次使用微信 Bot 请管理员在电脑后台确认官方身份</view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{uploading}}">
+    <view class="loading-box"><view class="spinner"></view><text>正在上传照片，AI 正在生成商品详情页…</text></view>
+  </view>
+</view>

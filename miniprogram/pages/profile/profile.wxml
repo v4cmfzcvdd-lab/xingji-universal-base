@@ -1,0 +1,95 @@
+<view class="profile-page page">
+  <view wx:if="{{loading && !user}}" class="loading-panel"><view class="spinner"></view><text>正在打开个人中心…</text></view>
+  <view wx:elif="{{error && !user}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadProfile">重新加载</button>
+  </view>
+
+  <block wx:elif="{{user}}">
+    <view class="pf-hero">
+      <view class="pf-orb"></view>
+      <view class="between pf-top">
+        <view class="row">
+          <view class="pf-logo">✦</view>
+          <view class="pf-brand">
+            <text class="pf-brand-name">星集优选</text>
+            <text class="pf-brand-en">MEMBER CENTER</text>
+          </view>
+        </view>
+        <text class="pf-member-tag">MEMBER</text>
+      </view>
+      <view class="pf-identity">
+        <view class="pf-avatar">{{userAvatar}}</view>
+        <view class="pf-identity-copy">
+          <view class="row">
+            <text class="pf-name">{{user.name || '星集会员'}}</text>
+            <text class="pf-edit" bindtap="editName">✎</text>
+          </view>
+          <text class="pf-id">会员编号 XJ-{{user.id}} · 邀请码 {{user.inviteCode}}</text>
+        </view>
+      </view>
+      <view class="pf-stats">
+        <view class="pf-stat"><text class="pf-stat-label">积分</text><text class="pf-stat-value">{{points}}</text></view>
+        <view class="pf-stat"><text class="pf-stat-label">余额</text><text class="pf-stat-value">{{walletText}}</text></view>
+        <view class="pf-stat"><text class="pf-stat-label">券包</text><text class="pf-stat-value">{{usableCouponCount}}<text class="pf-stat-unit"> 张</text></text></view>
+      </view>
+    </view>
+
+    <view class="container pf-body">
+      <view class="pf-invite">
+        <view class="pf-invite-icon">🎁</view>
+        <view class="pf-invite-copy">
+          <text class="pf-invite-title">邀请有礼</text>
+          <text class="pf-invite-desc">邀请好友完成首单，首单最高全额返还，再送抽奖机会。</text>
+        </view>
+        <text class="pf-invite-go" bindtap="goReferral">去看看 ›</text>
+      </view>
+
+      <view class="card pf-menu">
+        <view class="pf-menu-row" bindtap="goOrders">
+          <view class="pf-menu-icon pf-icon-orange">🧾</view>
+          <view class="pf-menu-copy"><text class="pf-menu-title">我的订单</text><text class="pf-menu-desc">查看全部订单与支付状态</text></view>
+          <text class="pf-menu-arrow">›</text>
+        </view>
+        <view class="pf-menu-row" bindtap="goReferral">
+          <view class="pf-menu-icon pf-icon-rose">🎁</view>
+          <view class="pf-menu-copy"><text class="pf-menu-title">邀请有礼</text><text class="pf-menu-desc">邀 3 位好友完成首单，首单 100% 返还</text></view>
+          <text class="pf-menu-arrow">›</text>
+        </view>
+        <view class="pf-menu-row" bindtap="goShopping">
+          <view class="pf-menu-icon pf-icon-green">🛍️</view>
+          <view class="pf-menu-copy"><text class="pf-menu-title">继续逛逛</text><text class="pf-menu-desc">发现 AI 店长今天挑的好物</text></view>
+          <text class="pf-menu-arrow">›</text>
+        </view>
+        <view class="pf-menu-row" bindtap="goAdmin">
+          <view class="pf-menu-icon pf-icon-ink">🔐</view>
+          <view class="pf-menu-copy"><text class="pf-menu-title">商家管理后台</text><text class="pf-menu-desc">扫码上架、拍照上架、扫码发布</text></view>
+          <text class="pf-menu-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="between pf-coupon-head">
+        <view>
+          <view class="kicker">MY COUPONS</view>
+          <view class="section-title">我的券包<text class="small">{{usableCouponCount}} 张可用</text></view>
+        </view>
+        <text class="section-more" bindtap="goActivities">去活动中心 ›</text>
+      </view>
+      <view wx:if="{{coupons.length}}">
+        <view class="pf-coupon" wx:for="{{coupons}}" wx:key="id">
+          <view class="pf-coupon-value"><text class="pf-coupon-num">{{item.valueText}}</text><text class="pf-coupon-kind">{{item.kindLabel}}</text></view>
+          <view class="pf-coupon-info">
+            <text class="pf-coupon-title">{{item.title}}</text>
+            <text class="pf-coupon-desc">{{item.minText}} · {{item.expiresText}}</text>
+          </view>
+          <text class="pf-coupon-status">可使用</text>
+        </view>
+      </view>
+      <view wx:else class="pf-empty">
+        <text class="pf-empty-text">券包还是空的。去活动中心转一转，优惠券和好礼等你来拿。</text>
+        <button class="btn btn-ghost btn-sm" bindtap="goActivities">去活动中心</button>
+      </view>
+      <view class="footnote">星集优选 · 让每一次选择都更省心</view>
+    </view>
+  </block>
+</view>

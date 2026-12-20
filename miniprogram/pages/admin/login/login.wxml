@@ -1,0 +1,24 @@
+<view class="admin-login-page">
+  <view class="al-hero">
+    <view class="al-orb"></view>
+    <view class="al-brand"><view class="al-logo">✦</view><view class="al-brand-copy"><text class="al-brand-name">星集优选</text><text class="al-brand-en">AI STOREKEEPER</text></view></view>
+    <text class="al-kicker">ADMIN CONSOLE</text>
+    <text class="al-title">老板，欢迎回来</text>
+    <text class="al-desc">在手机上也能完成 AI 上架：扫条码、拍照片，AI 自动生成详情页与价格，核对后一键发布；扫码即可确认小程序发布。</text>
+  </view>
+
+  <view class="al-card">
+    <view class="field">
+      <text class="field-label">管理员账号</text>
+      <input class="input" value="{{username}}" data-field="username" bindinput="onInput" placeholder="请输入管理员账号" placeholder-class="placeholder" maxlength="40" />
+    </view>
+    <view class="field">
+      <text class="field-label">登录密码</text>
+      <input class="input" password="{{true}}" value="{{password}}" data-field="password" bindinput="onInput" placeholder="请输入登录密码" placeholder-class="placeholder" maxlength="72" confirm-type="done" bindconfirm="submit" />
+    </view>
+    <view class="al-error" wx:if="{{error}}">{{error}}</view>
+    <button class="btn btn-primary btn-block btn-lg al-submit" disabled="{{busy}}" bindtap="submit">{{busy ? '正在登录…' : '进入管理后台'}}</button>
+    <view class="al-note">🔒 仅管理员可执行上架、调价、活动开关与发布操作；所有操作写入审计日志。请使用强密码并妥善保管管理员账号。</view>
+    <view class="al-back" bindtap="backShop">← 返回商城首页</view>
+  </view>
+</view>

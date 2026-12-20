@@ -1,0 +1,30 @@
+[Unit]
+Description=星集优选 · AI 管理运营商城
+Documentation=https://github.com/your-org/xingji-mall
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际用户与目录修改。若使用 DATA_DIR=/var/lib/xingji，请确保该目录存在且属主为 xingji。
+User=xingji
+Group=xingji
+WorkingDirectory=/opt/xingji-mall
+EnvironmentFile=/etc/xingji/xingji.env
+ExecStart=/usr/bin/node server/src/index.js
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=25
+LimitNOFILE=65535
+
+# 基础加固：按实际安装路径调整。
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/xingji /opt/xingji-mall/data
+# 如需使用 miniprogram-ci 真实上传，请解除对密钥文件的保护并确保 xingji 用户可读。
+
+[Install]
+WantedBy=multi-user.target

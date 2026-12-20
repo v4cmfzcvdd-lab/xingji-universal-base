@@ -1,0 +1,24 @@
+.cart-body { padding-top: 24rpx; }
+.ship-tip { display: flex; align-items: center; padding: 20rpx 24rpx; border-radius: 24rpx; background: #FFF5E3; border: 1rpx solid #F5E5C8; color: #8A6223; font-size: 23rpx; line-height: 1.5; margin-bottom: 20rpx; }
+.ship-tip-done { background: #E7F8F2; border-color: #CFECE3; color: #1A745C; }
+.ship-icon { margin-right: 10rpx; flex-shrink: 0; }
+.ship-strong { font-weight: 800; }
+.cart-item { display: flex; background: #FFFFFF; border-radius: 34rpx; padding: 20rpx; margin-bottom: 18rpx; border: 1rpx solid #F4EFE8; box-shadow: 0 8rpx 24rpx rgba(60, 35, 20, 0.045); }
+.cart-img { width: 168rpx; height: 168rpx; border-radius: 26rpx; background: #F5ECE4; flex-shrink: 0; margin-right: 20rpx; }
+.cart-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cart-title { font-size: 25rpx; font-weight: 700; color: #211A2E; line-height: 1.45; margin-bottom: 6rpx; }
+.cart-price { font-size: 24rpx; font-weight: 700; color: #E8492C; margin-bottom: 10rpx; }
+.cart-foot { display: flex; align-items: center; margin-top: auto; }
+.qty-box { display: flex; align-items: center; height: 56rpx; border-radius: 18rpx; background: #F7F3EE; border: 1rpx solid #F0E9E1; }
+.qty-btn { width: 48rpx; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 30rpx; color: #625A73; }
+.qty-disabled { opacity: 0.28; }
+.qty-num { min-width: 40rpx; text-align: center; font-size: 23rpx; font-weight: 700; }
+.cart-line { flex: 1; text-align: right; font-size: 23rpx; font-weight: 700; color: #3A3149; margin-right: 16rpx; }
+.cart-remove { font-size: 21rpx; color: #A39AAD; padding: 8rpx 0 8rpx 8rpx; }
+.cart-summary { margin-top: 10rpx; padding: 28rpx; background: #FFFFFF; border-radius: 34rpx; border: 1rpx solid #F4EFE8; box-shadow: 0 8rpx 24rpx rgba(60, 35, 20, 0.045); }
+.summary-row { font-size: 24rpx; color: #3A3149; margin-bottom: 14rpx; }
+.summary-strong { font-size: 32rpx; font-weight: 800; color: #211A2E; }
+.summary-muted { color: #90889F; font-size: 22rpx; }
+.summary-btn { margin-top: 14rpx; }
+.cart-continue { text-align: center; font-size: 23rpx; color: #90889F; padding: 24rpx 0 6rpx; }
+.cart-empty { padding-top: 160rpx; }

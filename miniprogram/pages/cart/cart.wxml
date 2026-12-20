@@ -1,0 +1,45 @@
+<view class="cart-page page">
+  <view wx:if="{{!items.length}}" class="empty cart-empty">
+    <view class="empty-emoji">🛒</view>
+    <view class="empty-title">购物车还是空的</view>
+    <view class="empty-desc">AI 店长今天挑了不少好物，去逛逛吧。</view>
+    <button class="btn btn-primary" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <block wx:else>
+    <view class="container cart-body">
+      <view class="ship-tip {{freeShipping ? 'ship-tip-done' : ''}}">
+        <text class="ship-icon">🚚</text>
+        <text wx:if="{{showFreeGap}}">再买 <text class="ship-strong">{{freeGapText}}</text> 即可包邮（未满 ¥{{thresholdText}} 运费 ¥{{feeText}}）</text>
+        <text wx:else>{{shippingDoneText}}</text>
+      </view>
+
+      <view class="cart-list">
+        <view class="cart-item" wx:for="{{items}}" wx:key="productId">
+          <image class="cart-img" src="{{item.imageUrl}}" mode="aspectFill" data-id="{{item.productId}}" bindtap="goProduct"></image>
+          <view class="cart-info">
+            <text class="cart-title ellipsis-2" data-id="{{item.productId}}" bindtap="goProduct">{{item.title}}</text>
+            <text class="cart-price">{{item.priceText}}</text>
+            <view class="cart-foot">
+              <view class="qty-box">
+                <view class="qty-btn {{item.qty <= 1 ? 'qty-disabled' : ''}}" data-id="{{item.productId}}" data-delta="-1" bindtap="changeQty">−</view>
+                <text class="qty-num">{{item.qty}}</text>
+                <view class="qty-btn" data-id="{{item.productId}}" data-delta="1" bindtap="changeQty">+</view>
+              </view>
+              <text class="cart-line">{{item.lineText}}</text>
+              <text class="cart-remove" data-id="{{item.productId}}" bindtap="removeItem">移除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="cart-summary">
+        <view class="between summary-row"><text>商品小计</text><text class="summary-strong">{{subtotalText}}</text></view>
+        <view class="between summary-row summary-muted"><text>运费</text><text>{{freeShipping ? '包邮' : '结算时计算（¥' + feeText + '）'}}</text></view>
+        <view class="between summary-row summary-muted"><text>优惠</text><text>可在结算页使用优惠券</text></view>
+        <button class="btn btn-primary btn-block btn-lg summary-btn" bindtap="goCheckout">去结算（{{count}} 件）</button>
+        <view class="cart-continue" bindtap="goShopping">继续逛逛</view>
+      </view>
+    </view>
+  </block>
+</view>

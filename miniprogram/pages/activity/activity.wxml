@@ -1,0 +1,285 @@
+<view class="activity-page page">
+  <view wx:if="{{loading}}" class="loading-panel">
+    <view class="spinner"></view><text>正在进入活动会场…</text>
+  </view>
+  <view wx:elif="{{error}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadActivity">重新加载</button>
+  </view>
+
+  <block wx:elif="{{activity}}">
+    <!-- Hero -->
+    <view class="a-hero" style="{{heroStyle}}">
+      <view class="a-hero-ring"></view>
+      <view class="a-hero-body">
+        <view class="a-hero-emoji">{{activity.emoji}}</view>
+        <view class="a-hero-copy">
+          <view class="a-hero-type">{{typeName}}</view>
+          <text class="a-hero-name">{{activity.name}}</text>
+          <text class="a-hero-sub">{{activity.subtitle}}</text>
+        </view>
+      </view>
+      <text class="a-hero-desc" wx:if="{{activity.config.description}}">{{activity.config.description}}</text>
+      <view class="a-hero-meta">
+        <view class="a-meta-pill"><view class="live-dot"></view><text>活动进行中</text></view>
+        <view class="a-meta-pill" wx:if="{{type === 'wheel' || type === 'lottery'}}">今日还可抽 {{availableSpins}} 次</view>
+        <view class="a-meta-pill" wx:if="{{type === 'referral' && referral}}">{{referral.heroMeta}}</view>
+      </view>
+    </view>
+
+    <view class="a-body">
+      <!-- ============ 大转盘 ============ -->
+      <view class="wheel-card card" wx:if="{{type === 'wheel'}}">
+        <view class="wheel-stage">
+          <view class="wheel-pointer"><view class="wheel-pointer-cap"></view></view>
+          <view class="wheel-ring">
+            <image class="wheel-img" src="{{wheelImage}}" mode="aspectFill" style="transform: rotate({{wheelRotation}}deg);"></image>
+          </view>
+        </view>
+        <view class="wheel-legend">
+          <view class="wheel-legend-item" wx:for="{{prizes}}" wx:key="id">
+            <text class="wheel-legend-emoji">{{item.emoji}}</text>
+            <text class="wheel-legend-label">{{item.label}}</text>
+          </view>
+        </view>
+        <button class="btn btn-primary btn-block btn-lg wheel-btn" disabled="{{busy || spinning || availableSpins <= 0}}" bindtap="spinWheel">{{spinning ? '转盘转动中…' : (availableSpins > 0 ? (busy ? '正在抽奖…' : '立即抽奖（剩余 ' + availableSpins + ' 次）') : '今日次数已用完')}}</button>
+        <view class="a-hint" wx:if="{{availableSpins <= 0}}">每日 0 点刷新抽奖次数，明天再来试试手气。</view>
+      </view>
+
+      <!-- ============ 幸运抽奖 ============ -->
+      <view class="lottery-card card" wx:if="{{type === 'lottery'}}">
+        <view class="lottery-grid">
+          <view class="lottery-prize {{animating && highlightIndex === index ? 'lottery-prize-active' : ''}}" wx:for="{{lotteryPrizes}}" wx:key="id">
+            <text class="lottery-emoji">{{item.emoji}}</text>
+            <text class="lottery-name">{{item.name}}</text>
+            <text class="lottery-type">{{item.typeLabel}}</text>
+            <text class="lottery-stock" wx:if="{{item.showStock}}">剩余 {{item.stockText}}</text>
+          </view>
+        </view>
+        <button class="btn btn-primary btn-block btn-lg lottery-btn" disabled="{{busy || availableSpins <= 0}}" bindtap="spinLottery">{{busy ? '正在开奖…' : (availableSpins > 0 ? '立即抽奖（今日还可抽 ' + availableSpins + ' 次）' : '今日次数已用完')}}</button>
+        <view class="a-hint" wx:if="{{availableSpins <= 0}}">每日 0 点刷新抽奖次数，明天再来吧。</view>
+      </view>
+
+      <!-- ============ 排队 ============ -->
+      <view class="queue-block" wx:if="{{type === 'queue' && queue}}">
+        <view class="queue-live">
+          <view class="queue-live-main">
+            <text class="queue-live-label">当前叫号</text>
+            <text class="queue-live-no">{{queue.currentServingText}}</text>
+          </view>
+          <view class="queue-live-cell">
+            <text class="queue-live-label">排队中</text>
+            <text class="queue-live-num">{{queue.waitingCount}}</text>
+          </view>
+          <view class="queue-live-cell">
+            <text class="queue-live-label">已叫号</text>
+            <text class="queue-live-num">{{queue.servedCount}}</text>
+          </view>
+        </view>
+
+        <view class="queue-ticket" wx:if="{{queue.mine && queue.mine.waiting}}">
+          <view class="between queue-ticket-head">
+            <text class="queue-ticket-label">我的排队号</text>
+            <text class="queue-wait-badge">等待叫号中</text>
+          </view>
+          <text class="queue-ticket-no">{{queue.mine.numberText}}</text>
+          <view class="queue-stats">
+            <view class="queue-stat"><text>当前排在第</text><text class="queue-stat-strong">{{queue.mine.position}} 位</text></view>
+            <view class="queue-stat"><text>前面还有</text><text class="queue-stat-strong">{{queue.mine.aheadCount}} 人</text></view>
+            <view class="queue-stat"><text>预计等待</text><text class="queue-stat-strong">约 {{queue.mine.estimatedWaitMinutes}} 分钟</text></view>
+          </view>
+          <view class="queue-reward-note" wx:if="{{queue.mine.rewardText}}">🎉 幸运号奖励：{{queue.mine.rewardText}}</view>
+          <text class="queue-ticket-note">请留意叫号进度，过号需重新取号；下拉刷新可查看最新进度。</text>
+          <button class="btn btn-ghost btn-block" bindtap="refreshQueue">刷新排队进度</button>
+        </view>
+
+        <view class="queue-ticket queue-served" wx:elif="{{queue.mine}}">
+          <view class="queue-served-icon">✓</view>
+          <text class="queue-served-title">你的号码 {{queue.mine.numberText}} 已被叫到</text>
+          <text class="queue-served-desc">请保持手机畅通，工作人员会尽快与你联系。</text>
+          <view class="queue-reward-note" wx:if="{{queue.mine.rewardText}}">🎉 幸运号奖励：{{queue.mine.rewardText}}</view>
+          <button class="btn btn-ghost btn-sm" bindtap="refreshQueue">刷新状态</button>
+        </view>
+
+        <view class="queue-ticket queue-join" wx:else>
+          <text class="queue-join-label">今日已发 {{queue.totalIssued}} / {{queue.maxPerDay}} 个号码</text>
+          <button class="btn btn-primary btn-block btn-lg" disabled="{{queueBusy || queue.full}}" bindtap="joinQueue">{{queue.full ? '今日号已发完' : (queueBusy ? '正在取号…' : '立即取号排队')}}</button>
+        </view>
+
+        <view class="queue-lucky">
+          <view class="between"><text class="queue-lucky-label">幸运号码</text><text class="queue-lucky-nos">{{queue.luckyText}}</text></view>
+          <text class="queue-lucky-desc">抽中幸运号，直接获得「{{queue.luckyRewardTitle}}」。</text>
+        </view>
+      </view>
+
+      <!-- ============ 推三返一 ============ -->
+      <view class="referral-block" wx:if="{{type === 'referral' && referral}}">
+        <view class="ref-notice" wx:if="{{!referral.hasPurchaseQualification}}">
+          <text class="ref-notice-title">ⓘ 参与条件：{{referral.conditionText}}</text>
+          <text class="ref-notice-desc">满足条件后才可邀请好友参与；推荐过程中不退款、不退货。</text>
+        </view>
+
+        <view class="ref-progress card">
+          <view class="between">
+            <view>
+              <text class="ref-label">成功推荐进度</text>
+              <text class="ref-count">{{referral.cycleText}}</text>
+            </view>
+            <text class="ref-badge">{{referral.badgeText}}</text>
+          </view>
+          <view class="ref-amount-gate" wx:if="{{referral.minCumulativePaidCents > 0 && !referral.hasPurchaseQualification}}">
+            <view class="between"><text>累计已支付金额</text><text class="ref-amount-value">¥{{referral.cumulativePaidText}} / ¥{{referral.minPaidText}}</text></view>
+            <view class="ref-queue-bar"><view class="ref-queue-bar-inner" style="width: {{referral.paidPercent}}%;"></view></view>
+            <text class="ref-amount-tip">{{referral.amountGateTip}}</text>
+          </view>
+          <block wx:if="{{referral.requireDesignatedProduct}}">
+            <text class="ref-sub-title">指定商品（参与条件之一，购买并支付）</text>
+            <view class="ref-products">
+            <navigator class="ref-product" wx:for="{{referral.qualifyingProducts}}" wx:key="id" url="/pages/product/product?id={{item.id}}">
+              <image class="ref-product-img" src="{{item.image}}" mode="aspectFill"></image>
+              <view class="ref-product-info">
+                <text class="ref-product-name">{{item.title}}</text>
+                <text class="ref-product-price">{{item.priceText}}{{item.soldOut ? ' · 已售罄' : ''}}</text>
+              </view>
+              <text class="ref-product-action {{referral.hasPurchaseQualification ? 'is-done' : ''}}">{{referral.hasPurchaseQualification ? '已获资格' : '去购买'}}</text>
+            </navigator>
+            </view>
+          </block>
+          <view class="ref-dots">
+            <view class="ref-dot {{dot.done ? 'ref-dot-done' : ''}}" wx:for="{{referral.dots}}" wx:key="index" wx:for-item="dot">
+              <view class="ref-dot-circle"><text wx:if="{{dot.done}}">✓</text><text wx:else>👤</text></view>
+              <text class="ref-dot-label">好友 {{index + 1}}</text>
+            </view>
+          </view>
+          <view class="ref-tiers">
+            <view class="ref-tiers-title"><text>阶梯奖励</text><text class="ref-tiers-sub">每成功推荐 1 位好友，对应一档奖励立即到账</text></view>
+            <view class="ref-tier {{item.paid ? 'ref-tier-paid' : (item.reached ? 'ref-tier-reached' : '')}}" wx:for="{{referral.rewardTiers}}" wx:key="index">
+              <text class="ref-tier-no">{{item.noText}}</text>
+              <text class="ref-tier-label">{{item.label}}</text>
+              <text class="ref-tier-state">{{item.statusText}}</text>
+            </view>
+          </view>
+          <text class="ref-title-text">{{referral.titleText}}</text>
+          <block wx:if="{{referral.hasPurchaseQualification}}">
+            <view class="ref-actions">
+              <button class="btn btn-primary ref-action-btn" open-type="share">邀请好友</button>
+              <button class="btn btn-ghost ref-action-btn" bindtap="copyInvite">复制链接</button>
+            </view>
+            <view class="ref-link">
+              <text class="ref-link-label">我的专属邀请链接</text>
+              <text class="ref-link-url">{{inviteLink}}</text>
+            </view>
+          </block>
+          <view wx:else class="ref-locked">
+            <text>🔒 满足参与条件后，这里会解锁你的专属邀请链接。</text>
+          </view>
+        </view>
+
+        <view class="ref-reward card">
+          <view class="between ref-reward-head">
+            <view class="row"><text class="ref-trophy">🏆</text><text class="ref-reward-label">排队抽奖</text></view>
+            <text class="ref-badge">{{referral.lotteryDrawn ? '本轮已抽奖' : (referral.lotteryEligible ? (referral.queueInfo ? (referral.queueInfo.thresholdReached ? (referral.queueInfo.drawDue ? '可抽奖' : '倒计时中') : '排队中') : '已获资格') : '未获资格')}}</text>
+          </view>
+          <block wx:if="{{referral.queueInfo}}">
+            <view class="ref-queue-top">
+              <view class="ref-queue-top-left">
+                <text class="ref-queue-label">第 {{referral.queueInfo.roundNo}} 轮排队人数</text>
+                <text class="ref-queue-count">{{referral.queueInfo.participants}}<text class="ref-queue-total"> / {{referral.queueInfo.threshold}} 人</text></text>
+              </view>
+              <text class="ref-badge">{{referral.queueInfo.thresholdReached ? '已满额，倒计时中' : '还差 ' + referral.queueInfo.remaining + ' 人'}}</text>
+            </view>
+            <view class="ref-queue-bar"><view class="ref-queue-bar-inner" style="width: {{referral.queueInfo.percent}}%;"></view></view>
+            <view class="ref-countdown" wx:if="{{referral.queueInfo.thresholdReached && referral.queueInfo.drawAtIso}}">
+              <text wx:if="{{referral.queueInfo.drawDue}}">倒计时已结束，抽奖已开启</text>
+              <text wx:else>距离开奖还有 <text class="ref-countdown-strong">{{referral.queueInfo.drawCountdownText}}</text></text>
+              <text class="ref-countdown-at">{{referral.queueInfo.drawAtText}}</text>
+            </view>
+            <text wx:else class="ref-queue-tip">满 {{referral.queueInfo.threshold}} 人后开始 24 小时倒计时；目前还差 {{referral.queueInfo.remaining}} 人。</text>
+            <view class="ref-queue-timeline" wx:if="{{referral.queueInfo.timeline.length}}">
+              <text class="ref-queue-timeline-title">每天人数累加（新增 / 累计）</text>
+              <view class="ref-queue-day" wx:for="{{referral.queueInfo.timeline}}" wx:key="date">
+                <text class="ref-queue-day-date">{{item.date}}</text>
+                <view class="ref-queue-day-bar"><view class="ref-queue-day-bar-inner" style="width: {{item.width}}%;"></view></view>
+                <text class="ref-queue-day-total">{{item.cumulative}} 人</text>
+                <text class="ref-queue-day-add">+{{item.added}}</text>
+              </view>
+            </view>
+          </block>
+          <view class="ref-next-round" wx:if="{{referral.queueInfo && referral.queueInfo.nextRound}}">
+            <text>下一轮排队已开始 · 第 {{referral.queueInfo.nextRound.roundNo}} 轮</text>
+            <text>{{referral.queueInfo.nextRound.participants}} / {{referral.queueInfo.nextRound.threshold}} 人</text>
+          </view>
+          <block wx:if="{{referral.queueInfo && referral.queueInfo.prizePublic}}">
+            <view class="ref-pool-card">
+              <view class="between"><text class="ref-pool-card-label">实时奖金池</text><text class="ref-pool-card-amount">¥{{referral.queueInfo.poolText}}</text></view>
+              <text class="ref-pool-card-tip">每增加 1 人排队，奖金池 +¥{{referral.queueInfo.poolIncrementText}}，最高 ¥{{referral.queueInfo.poolCapText}}{{referral.queueInfo.poolReachedCap ? ' · 已封顶' : ''}}</text>
+            </view>
+            <view class="ref-pool" wx:if="{{referral.drawPool.length}}">
+              <text class="ref-pool-item" wx:for="{{referral.drawPool}}" wx:key="id">{{item.emoji}} {{item.name}}</text>
+            </view>
+          </block>
+          <text class="ref-reward-desc">{{referral.drawText}}</text>
+          <view class="ref-draw-result" wx:if="{{referral.lotteryDrawn}}">
+            <text class="ref-draw-result-title">抽奖结果</text>
+            <text class="ref-draw-result-text">{{referral.drawResultText}}</text>
+          </view>
+          <button wx:else class="btn btn-primary btn-block btn-lg" disabled="{{busy || referral.drawButtonDisabled}}" bindtap="joinReferralLottery">{{busy ? '正在抽奖…' : referral.drawButtonText}}</button>
+          <text class="ref-draw-progress" wx:if="{{referral.queueInfo}}">{{referral.lotteryEligible ? '你正在第 ' + referral.queueInfo.roundNo + ' 轮排队 · 本轮已有 ' + referral.queueInfo.participants + ' 人 · 每位本轮资格用户仅可抽奖一次' : '本轮排队已有 ' + referral.queueInfo.participants + ' 人 · 满 ' + referral.queueInfo.threshold + ' 人后开始 24 小时倒计时'}}</text>
+        </view>
+
+        <view class="ref-friends card" wx:if="{{referral.invitedFriends.length}}">
+          <view class="between ref-section-head"><text class="ref-section-title">我邀请的好友</text><text class="ref-section-count">{{referral.invitedCount}} 人</text></view>
+          <view class="ref-friend" wx:for="{{referral.invitedFriends}}" wx:key="id">
+            <view class="ref-avatar">{{item.avatarChar}}</view>
+            <view class="ref-friend-info">
+              <text class="ref-friend-name">{{item.name}}</text>
+              <text class="ref-friend-time">{{item.timeText}} 加入</text>
+            </view>
+            <text class="ref-friend-status {{item.done ? 'ref-friend-done' : ''}}">{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <view class="ref-rewards card" wx:if="{{referral.rewards.length}}">
+          <text class="ref-section-title">已到账奖励</text>
+          <view class="ref-reward-row" wx:for="{{referral.rewards}}" wx:key="id">
+            <text class="ref-reward-check">✓</text>
+            <view class="ref-reward-info"><text class="ref-reward-title">{{item.title}}</text><text class="ref-reward-time">{{item.timeText}}</text></view>
+            <text class="ref-reward-amount">{{item.amountText}}</text>
+          </view>
+        </view>
+
+      </view>
+
+      <!-- Rules -->
+      <view class="a-rules card" wx:if="{{rules.length}}">
+        <text class="a-block-title">活动规则</text>
+        <view class="a-rule" wx:for="{{rules}}" wx:key="*this">
+          <text class="a-rule-no">{{index + 1}}</text><text class="a-rule-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- My events -->
+      <view class="a-events card" wx:if="{{myEvents.length}}">
+        <text class="a-block-title">我的参与记录</text>
+        <view class="a-event" wx:for="{{myEvents}}" wx:key="id">
+          <view class="a-event-dot"></view>
+          <view class="a-event-info"><text class="a-event-summary">{{item.summary}}</text><text class="a-event-time">{{item.timeText}}</text></view>
+        </view>
+      </view>
+      <view class="footnote">星集优选 · 活动奖励以实际发放为准</view>
+    </view>
+
+    <!-- Result modal -->
+    <view class="mask" wx:if="{{result.open}}" catchtouchmove="noop">
+      <view class="result-card {{result.thanks ? 'result-card-thanks' : ''}}">
+        <view class="result-kicker">抽奖结果</view>
+        <view class="result-emoji">{{result.emoji}}</view>
+        <view class="result-title">{{result.title}}</view>
+        <view class="result-message">{{result.message}}</view>
+        <view class="result-line"></view>
+        <view class="result-note">{{result.note}}</view>
+        <button class="btn btn-primary btn-block result-btn" bindtap="closeResult">开心收下</button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,21 @@
+.admin-login-page { min-height: 100vh; background: #FBF6EF; padding-bottom: 60rpx; }
+.al-hero { position: relative; overflow: hidden; padding: 34rpx 40rpx 110rpx; color: #FFFFFF; background: linear-gradient(155deg, #221826 0%, #33202A 52%, #5C2F25 100%); border-radius: 0 0 56rpx 56rpx; }
+.al-orb { position: absolute; width: 460rpx; height: 460rpx; right: -180rpx; top: -200rpx; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(255, 145, 88, 0.72), transparent 67%); }
+.al-brand { display: flex; align-items: center; position: relative; z-index: 1; margin-bottom: 52rpx; }
+.al-logo { width: 70rpx; height: 70rpx; line-height: 70rpx; text-align: center; border-radius: 22rpx; background: linear-gradient(140deg, #FF8163, #FF4E30); font-size: 36rpx; margin-right: 16rpx; box-shadow: 0 12rpx 26rpx rgba(255, 90, 60, 0.3); }
+.al-brand-copy { display: flex; flex-direction: column; }
+.al-brand-name { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 36rpx; font-weight: 700; letter-spacing: 3rpx; }
+.al-brand-en { font-size: 16rpx; letter-spacing: 4rpx; color: rgba(255, 255, 255, 0.5); font-weight: 700; margin-top: 3rpx; }
+.al-kicker { display: block; position: relative; z-index: 1; font-size: 19rpx; letter-spacing: 5rpx; color: #FFC9B8; font-weight: 800; margin-bottom: 14rpx; }
+.al-title { display: block; position: relative; z-index: 1; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 54rpx; font-weight: 700; margin-bottom: 14rpx; }
+.al-desc { display: block; position: relative; z-index: 1; font-size: 23rpx; line-height: 1.8; color: rgba(255, 255, 255, 0.66); max-width: 600rpx; }
+.al-card { position: relative; z-index: 3; margin: -64rpx 30rpx 0; padding: 36rpx 30rpx 30rpx; background: #FFFFFF; border-radius: 44rpx; box-shadow: 0 24rpx 60rpx rgba(40, 22, 15, 0.16); }
+.al-submit { margin-top: 10rpx; }
+.al-error { color: #B43333; background: #FDEEEE; border: 1rpx solid #F7D5D5; border-radius: 22rpx; padding: 18rpx 22rpx; font-size: 23rpx; line-height: 1.6; margin-bottom: 18rpx; }
+.al-demo { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; padding: 20rpx 22rpx; border-radius: 26rpx; border: 2rpx dashed #E5D4C4; background: #FDFAF6; }
+.al-demo-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.al-demo-title { font-size: 21rpx; font-weight: 700; color: #211A2E; margin-bottom: 2rpx; }
+.al-demo-text { font-size: 21rpx; color: #625A73; word-break: break-all; line-height: 1.5; }
+.al-demo .btn { flex-shrink: 0; margin-left: 12rpx; }
+.al-note { margin-top: 26rpx; font-size: 21rpx; line-height: 1.7; color: #90889F; }
+.al-back { text-align: center; margin-top: 28rpx; font-size: 24rpx; font-weight: 600; color: #625A73; padding: 10rpx; }

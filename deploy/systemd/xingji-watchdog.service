@@ -1,0 +1,15 @@
+[Unit]
+Description=星集优选 · 进程外看门狗（健康检查 + 告警 + 自动重启）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# 与主服务共用 .env 之外，单独配置告警通道（不要把 Webhook 写进仓库）：
+# /etc/default/xingji-watchdog 示例见 docs/DEPLOYMENT.md
+EnvironmentFile=-/etc/default/xingji-watchdog
+ExecStart=/opt/xingji-mall/deploy/scripts/external-watchdog.sh
+TimeoutStartSec=45
+
+[Install]
+WantedBy=multi-user.target

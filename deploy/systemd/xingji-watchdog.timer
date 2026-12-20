@@ -1,0 +1,12 @@
+[Unit]
+Description=星集优选 · 每 30 秒运行一次外部看门狗
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=30s
+AccuracySec=5s
+Unit=xingji-watchdog.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

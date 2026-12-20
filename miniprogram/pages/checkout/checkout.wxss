@@ -1,0 +1,34 @@
+.checkout-body { padding-top: 24rpx; }
+.co-card { margin-bottom: 20rpx; padding: 28rpx; }
+.co-card-title-row { margin-bottom: 6rpx; }
+.co-card-title { display: flex; align-items: center; font-size: 27rpx; font-weight: 700; color: #211A2E; margin-bottom: 20rpx; }
+.co-card-title-row .co-card-title { margin-bottom: 0; }
+.co-card-icon { margin-right: 10rpx; font-size: 28rpx; }
+.co-card-hint { font-size: 22rpx; color: #90889F; }
+.co-field-last { margin-bottom: 0; }
+.co-item { display: flex; align-items: center; padding: 14rpx 0; border-bottom: 1rpx solid #F7F3EE; }
+.co-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.co-item-img { width: 104rpx; height: 104rpx; border-radius: 22rpx; background: #F5ECE4; flex-shrink: 0; margin-right: 18rpx; }
+.co-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.co-item-title { font-size: 24rpx; font-weight: 600; color: #211A2E; line-height: 1.45; margin-bottom: 6rpx; }
+.co-item-meta { font-size: 21rpx; color: #90889F; }
+.co-item-line { font-size: 25rpx; font-weight: 700; color: #211A2E; white-space: nowrap; }
+.co-coupon { display: flex; align-items: center; padding: 18rpx 18rpx; border-radius: 24rpx; border: 2rpx solid #F4EFE8; margin-bottom: 14rpx; background: #FFFDFB; }
+.co-coupon-selected { border-color: #FF8F76; background: #FFF7F3; }
+.co-coupon-disabled { opacity: 0.5; }
+.co-radio { width: 34rpx; height: 34rpx; border-radius: 50%; border: 2rpx solid #D6CDC5; display: flex; align-items: center; justify-content: center; margin-right: 14rpx; flex-shrink: 0; color: #FFFFFF; font-size: 20rpx; font-weight: 700; }
+.co-radio-on { background: #FF5A3C; border-color: #FF5A3C; }
+.co-coupon-value { width: 104rpx; flex-shrink: 0; font-size: 32rpx; font-weight: 800; color: #E8492C; letter-spacing: -1rpx; }
+.co-coupon-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.co-coupon-title { font-size: 24rpx; font-weight: 700; color: #211A2E; line-height: 1.45; }
+.co-coupon-kind { font-size: 18rpx; font-weight: 600; color: #90889F; background: #F3EEE8; border-radius: 8rpx; padding: 2rpx 8rpx; margin-left: 6rpx; }
+.co-coupon-desc { font-size: 20rpx; color: #90889F; line-height: 1.5; margin-top: 2rpx; }
+.co-total-row { font-size: 24rpx; color: #625A73; margin-bottom: 12rpx; }
+.co-free { color: #17A981; font-weight: 700; }
+.co-discount { color: #E8492C; font-weight: 700; }
+.co-total-line { height: 1rpx; background: #F1EBE4; margin: 8rpx 0 16rpx; }
+.co-total-grand { margin-bottom: 0; color: #211A2E; }
+.co-total-amount { font-size: 40rpx; font-weight: 800; color: #E8492C; letter-spacing: -1rpx; }
+.co-wechat-note { display: flex; align-items: flex-start; padding: 20rpx 22rpx; border-radius: 24rpx; background: #F2EFF8; border: 1rpx solid #E4DEF1; color: #746B85; font-size: 22rpx; line-height: 1.7; margin-bottom: 20rpx; }
+.co-wechat-icon { margin-right: 10rpx; flex-shrink: 0; }
+.co-pay-btn { margin-top: 4rpx; }

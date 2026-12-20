@@ -1,0 +1,47 @@
+<view class="activities-page page">
+  <view class="act-hero">
+    <view class="act-hero-orb"></view>
+    <text class="act-hero-kicker">PLAY &amp; SAVE</text>
+    <text class="act-hero-title">活动中心</text>
+    <text class="act-hero-sub">抽奖、排队、转盘、推三返一……{{'\n'}}会玩的人，总能把好物买得更划算。</text>
+    <view class="act-hero-chip">✦ 新玩法持续上新中</view>
+  </view>
+
+  <view class="container act-body">
+    <view wx:if="{{loading}}" class="loading-panel"><view class="spinner"></view><text>正在布置活动会场…</text></view>
+    <view wx:elif="{{error}}" class="error-panel">
+      <text class="error-text">{{error}}</text>
+      <button class="btn btn-primary btn-sm" bindtap="loadActivities">重新加载</button>
+    </view>
+    <block wx:else>
+      <view class="act-card" wx:for="{{activities}}" wx:key="id" style="{{item.gradient}}" data-id="{{item.id}}" bindtap="goActivity">
+        <view class="act-card-ring"></view>
+        <view class="between act-card-head">
+          <text class="act-card-emoji">{{item.emoji}}</text>
+          <text class="act-card-type">{{item.typeName}}</text>
+        </view>
+        <text class="act-card-name">{{item.name}}</text>
+        <text class="act-card-sub">{{item.subtitle}}</text>
+        <view class="act-card-rows" wx:if="{{item.rows.length}}">
+          <view class="between act-row" wx:for="{{item.rows}}" wx:key="label" wx:for-item="row">
+            <text class="act-row-label">{{row.label}}</text>
+            <text class="act-row-value">{{row.value}}</text>
+          </view>
+        </view>
+        <view class="between act-card-foot">
+          <view class="row"><view class="live-dot"></view><text class="act-live-text">进行中</text></view>
+          <view class="act-go">立即参与 →</view>
+        </view>
+      </view>
+
+      <view class="coming-card">
+        <text class="coming-icon">🚀</text>
+        <view class="coming-copy">
+          <text class="coming-title">更多裂变玩法正在路上</text>
+          <text class="coming-desc">拼团、邀请助力、会员日……活动引擎支持插件化扩展，新玩法上线无需重做页面。</text>
+        </view>
+      </view>
+      <view class="footnote">活动奖励可在「我的」中查看；实物奖品由客服联系寄出</view>
+    </block>
+  </view>
+</view>

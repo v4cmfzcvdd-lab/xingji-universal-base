@@ -1,0 +1,99 @@
+name: 🐛 Bug 报告
+description: 报告可复现的缺陷（安全漏洞请勿在公开 issue 中提交）
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请先搜索已有 issue，并尽量提供最小可复现步骤。
+
+        **安全漏洞、真实密钥/token、可利用细节请不要发在这里**，请按 [SECURITY.md](../../SECURITY.md) 使用 GitHub 私密漏洞报告。
+        提交日志前请删除 `.env` 值、Cookie、Token、真实域名与用户数据。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已经搜索过现有 issue，未找到重复问题。
+          required: true
+        - label: 这不是安全漏洞，且内容不包含任何真实凭据或客户数据。
+          required: true
+        - label: 我已在最新版本（或最新 main）上尝试复现。
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+      placeholder: 用一两句话描述缺陷及其影响。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从干净环境开始，列出可重复的最短操作路径。
+      placeholder: |
+        1. 复制 .env.example 为 .env 并 ...
+        2. 运行 npm run dev
+        3. 打开 ... 并点击 ...
+        4. 看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      placeholder: 你认为正确的行为是什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如可复现，请附上错误信息、截图或测试输出（已脱敏）。
+      placeholder: 实际发生了什么？请删除任何敏感信息。
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: Node 版本、npm 版本、操作系统、浏览器；如涉及微信/支付/发布，请说明是测试桩还是真实接口。
+      placeholder: Node 20.x · npm 10.x · macOS / Ubuntu · Chrome · 仅测试环境
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 受影响范围
+      multiple: true
+      options:
+        - server（API / 数据库 / 服务）
+        - web（H5 商城与后台）
+        - miniprogram（小程序）
+        - mcp（MCP 接入）
+        - AI 定制开发助手
+        - deploy / 文档 / 工具脚本
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或截图（已脱敏）
+      description: 已确认不含密钥、token、Cookie、真实域名和用户数据。
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 其他有助于定位问题的上下文、已尝试的排查等。

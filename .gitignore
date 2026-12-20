@@ -1,0 +1,34 @@
+node_modules/
+.npm-cache/
+.env
+.env.local
+*.log
+.DS_Store
+
+# runtime data
+data/
+!data/.gitkeep
+server/data/
+coverage/
+web/dist/
+docs/screenshots/tmp/
+test-results/
+playwright-report/
+
+# WeChat CI private keys
+*.key
+private.*.key
+!deploy/**/*.example
+
+# 本地演示库备份（不参与部署/构建）
+data-backup-*/
+
+# 本地凭据与环境文件（仅保留公开模板 .env.example）
+.env.*
+!.env.example
+mcp/*.secret.json
+*.secret.json
+.tiandan-secret.json
+
+# 前端构建产物（仓库根，避免 CI 产物被提交）
+/dist/

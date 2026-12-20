@@ -1,0 +1,57 @@
+<view class="orders-page page">
+  <view wx:if="{{loading && !orders.length}}" class="loading-panel"><view class="spinner"></view><text>正在读取订单…</text></view>
+  <view wx:elif="{{error && !orders.length}}" class="error-panel">
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-primary btn-sm" bindtap="loadOrders">重新加载</button>
+  </view>
+  <view wx:elif="{{!orders.length}}" class="empty">
+    <view class="empty-emoji">🧾</view>
+    <view class="empty-title">还没有订单</view>
+    <view class="empty-desc">挑一件喜欢的好物，开启第一笔订单吧。</view>
+    <button class="btn btn-primary" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <view wx:else class="container orders-body">
+    <view class="paid-banner" wx:if="{{paidBanner}}">
+      <text class="paid-icon">✓</text>
+      <view class="paid-copy">
+        <text class="paid-title">支付成功</text>
+        <text class="paid-desc">AI 店长已经收到订单，会尽快为你安排发货。</text>
+      </view>
+    </view>
+
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="between order-head">
+        <view class="order-no-wrap">
+          <text class="order-no-label">订单号</text>
+          <text class="order-no">{{item.orderNo}}</text>
+        </view>
+        <text class="order-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="order-item" wx:for="{{item.items}}" wx:key="productId" wx:for-item="goods">
+        <image class="order-img" src="{{goods.imageUrl}}" mode="aspectFill" data-id="{{goods.productId}}" bindtap="goProduct"></image>
+        <view class="order-item-info">
+          <text class="order-item-title ellipsis-2">{{goods.title}}</text>
+          <text class="order-item-meta">{{goods.priceText}} × {{goods.qty}}</text>
+        </view>
+        <text class="order-item-line">{{goods.lineText}}</text>
+      </view>
+
+      <view class="order-meta">
+        <text>📍 {{item.receiver.name}} · {{item.receiver.address}}</text>
+        <text>🕒 下单 {{item.createdText}}</text>
+      </view>
+
+      <view class="between order-foot">
+        <view class="order-total-wrap">
+          <text class="order-discount" wx:if="{{item.discountText}}">{{item.discountText}}</text>
+          <text class="order-total">实付 <text class="order-total-num">{{item.totalText}}</text></text>
+        </view>
+        <button wx:if="{{item.canPay}}" class="btn btn-primary btn-sm" disabled="{{payingId === item.id}}" data-id="{{item.id}}" bindtap="payOrder">{{payingId === item.id ? '支付中…' : '继续支付'}}</button>
+        <text wx:else class="order-paid-time">{{item.paidText}}</text>
+      </view>
+    </view>
+    <view class="footnote">支付结果由微信支付成功回调确认；如刚完成支付请稍候刷新</view>
+  </view>
+</view>

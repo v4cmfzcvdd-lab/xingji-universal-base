@@ -1,0 +1,50 @@
+.pf-hero { position: relative; overflow: hidden; padding: 34rpx 34rpx 42rpx; color: #FFFFFF; background: linear-gradient(155deg, #2A1B2B 0%, #3E2429 55%, #6A3628 100%); border-radius: 0 0 56rpx 56rpx; }
+.pf-orb { position: absolute; width: 460rpx; height: 460rpx; right: -190rpx; top: -200rpx; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(255, 142, 88, 0.7), transparent 68%); }
+.pf-top { position: relative; z-index: 1; margin-bottom: 38rpx; }
+.pf-logo { width: 60rpx; height: 60rpx; line-height: 60rpx; text-align: center; border-radius: 19rpx; background: linear-gradient(140deg, #FF8163, #FF4E30); font-size: 30rpx; margin-right: 14rpx; }
+.pf-brand { display: flex; flex-direction: column; }
+.pf-brand-name { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 32rpx; font-weight: 700; letter-spacing: 2rpx; }
+.pf-brand-en { font-size: 15rpx; letter-spacing: 3rpx; color: rgba(255, 255, 255, 0.5); font-weight: 700; margin-top: 3rpx; }
+.pf-member-tag { font-size: 18rpx; letter-spacing: 3rpx; font-weight: 700; color: rgba(255, 255, 255, 0.74); padding: 9rpx 16rpx; border-radius: 999rpx; border: 1rpx solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); }
+.pf-identity { position: relative; z-index: 1; display: flex; align-items: center; margin-bottom: 34rpx; }
+.pf-avatar { width: 108rpx; height: 108rpx; line-height: 108rpx; text-align: center; border-radius: 50%; background: linear-gradient(145deg, #FFD8A8, #FF8C6A); color: #4B2419; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 46rpx; font-weight: 700; border: 5rpx solid rgba(255, 255, 255, 0.65); margin-right: 22rpx; flex-shrink: 0; box-shadow: 0 16rpx 36rpx rgba(20, 8, 10, 0.28); }
+.pf-identity-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pf-name { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 42rpx; font-weight: 700; letter-spacing: 1rpx; margin-right: 12rpx; }
+.pf-edit { font-size: 26rpx; opacity: 0.7; padding: 8rpx; }
+.pf-id { font-size: 20rpx; color: rgba(255, 255, 255, 0.6); margin-top: 6rpx; line-height: 1.6; }
+.pf-stats { position: relative; z-index: 1; display: flex; }
+.pf-stat { flex: 1; margin-right: 14rpx; padding: 20rpx 20rpx; border-radius: 28rpx; background: rgba(255, 255, 255, 0.1); border: 1rpx solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; }
+.pf-stat:last-child { margin-right: 0; }
+.pf-stat-label { font-size: 20rpx; color: rgba(255, 255, 255, 0.65); margin-bottom: 8rpx; }
+.pf-stat-value { font-size: 36rpx; font-weight: 800; line-height: 1.2; letter-spacing: -1rpx; }
+.pf-stat-unit { font-size: 19rpx; font-weight: 500; color: rgba(255, 255, 255, 0.6); margin-left: 2rpx; }
+.pf-body { padding-top: 26rpx; }
+.pf-invite { position: relative; display: flex; align-items: center; padding: 26rpx; border-radius: 36rpx; background: linear-gradient(135deg, #FFF7EF, #FFFFFF 70%); border: 1rpx solid #FFE7D7; box-shadow: 0 14rpx 36rpx rgba(75, 42, 22, 0.08); margin-bottom: 22rpx; }
+.pf-invite-icon { width: 78rpx; height: 78rpx; line-height: 78rpx; text-align: center; border-radius: 26rpx; background: linear-gradient(145deg, #FFD5A8, #FF9A73); font-size: 36rpx; margin-right: 18rpx; flex-shrink: 0; }
+.pf-invite-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pf-invite-title { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 31rpx; font-weight: 700; color: #211A2E; margin-bottom: 4rpx; }
+.pf-invite-desc { font-size: 21rpx; color: #90889F; line-height: 1.55; }
+.pf-invite-go { font-size: 21rpx; font-weight: 700; color: #E8492C; white-space: nowrap; margin-left: 10rpx; }
+.pf-menu { padding: 6rpx 26rpx; border-radius: 36rpx; margin-bottom: 34rpx; }
+.pf-menu-row { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #F4EFE8; }
+.pf-menu-row:last-child { border-bottom: 0; }
+.pf-menu-icon { width: 72rpx; height: 72rpx; line-height: 72rpx; text-align: center; border-radius: 24rpx; font-size: 32rpx; margin-right: 18rpx; flex-shrink: 0; }
+.pf-icon-orange { background: #FFF0E3; }
+.pf-icon-rose { background: #FFEEF2; }
+.pf-icon-green { background: #E7F8F2; }
+.pf-icon-ink { background: #F0EDF7; }
+.pf-menu-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pf-menu-title { font-size: 26rpx; font-weight: 700; color: #211A2E; }
+.pf-menu-desc { font-size: 20rpx; color: #90889F; margin-top: 2rpx; line-height: 1.5; }
+.pf-menu-arrow { color: #BEB6C7; font-size: 34rpx; margin-left: 10rpx; }
+.pf-coupon-head { margin-bottom: 20rpx; }
+.pf-coupon { display: flex; align-items: stretch; background: #FFFFFF; border-radius: 30rpx; overflow: hidden; border: 1rpx solid #F4EFE8; margin-bottom: 16rpx; box-shadow: 0 8rpx 22rpx rgba(60, 35, 20, 0.045); }
+.pf-coupon-value { width: 160rpx; flex-shrink: 0; background: linear-gradient(150deg, #FF8364, #FF4F32); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22rpx 8rpx; }
+.pf-coupon-num { font-size: 40rpx; font-weight: 800; line-height: 1.15; }
+.pf-coupon-kind { font-size: 18rpx; color: rgba(255, 255, 255, 0.8); margin-top: 2rpx; }
+.pf-coupon-info { flex: 1; min-width: 0; padding: 20rpx 18rpx; display: flex; flex-direction: column; justify-content: center; }
+.pf-coupon-title { font-size: 24rpx; font-weight: 700; color: #211A2E; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-coupon-desc { font-size: 19rpx; color: #90889F; margin-top: 4rpx; line-height: 1.5; }
+.pf-coupon-status { writing-mode: vertical-rl; font-size: 18rpx; font-weight: 700; color: #E8492C; background: #FFF7F3; border-left: 1rpx dashed #F1D9CD; padding: 14rpx 12rpx; text-align: center; letter-spacing: 2rpx; flex-shrink: 0; }
+.pf-empty { padding: 34rpx 28rpx; background: #FFFFFF; border-radius: 32rpx; border: 2rpx dashed #E8D8C8; text-align: center; }
+.pf-empty-text { display: block; font-size: 23rpx; color: #90889F; line-height: 1.7; margin-bottom: 18rpx; }

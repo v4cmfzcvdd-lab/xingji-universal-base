@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 安全漏洞（私密报告）
+    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: 请勿在公开 issue 中披露漏洞细节或凭据；请使用仓库 Security 标签 → Report a vulnerability 私密报告，并阅读仓库的 SECURITY.md。

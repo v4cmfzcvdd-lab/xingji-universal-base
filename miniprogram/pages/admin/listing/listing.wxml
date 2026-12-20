@@ -1,0 +1,194 @@
+<view class="admin-listing-page page">
+  <!-- Success -->
+  <block wx:if="{{published}}">
+    <view class="al-success">
+      <view class="al-success-icon">✓</view>
+      <text class="al-success-title">上架成功！</text>
+      <text class="al-success-desc">「{{published.title}}」已发布到星集优选商城，详情页设计、价格与库存已同步。</text>
+      <view class="al-success-actions">
+        <button class="btn btn-primary btn-block" bindtap="viewProduct">查看商品详情页</button>
+        <button class="btn btn-ghost btn-block" bindtap="backHome">继续上架下一件</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- Error -->
+  <block wx:elif="{{error}}">
+    <view class="empty">
+      <view class="empty-emoji">⚠️</view>
+      <view class="empty-title">未能生成商品草稿</view>
+      <view class="empty-desc">{{error}}</view>
+      <button class="btn btn-primary btn-sm" bindtap="backHome">返回管理后台</button>
+    </view>
+  </block>
+
+  <!-- Draft editor -->
+  <block wx:elif="{{draft}}">
+    <view class="al-head card">
+      <view class="between">
+        <view>
+          <text class="al-head-kicker">AI LISTING · REVIEW</text>
+          <text class="al-head-title">核对商品信息</text>
+        </view>
+        <view class="al-head-badge">{{providerText}}</view>
+      </view>
+      <view class="row al-head-meta">
+        <text class="al-confidence">置信度 {{confidenceText}}</text>
+        <text class="al-mode-text">{{mode === 'photo' ? '照片上架' : (mode === 'scan' ? '扫码上架' : 'AI 生成')}}</text>
+      </view>
+      <view class="al-warn" wx:for="{{warnings}}" wx:key="index">
+        <text class="al-warn-icon">!</text><text class="al-warn-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card al-card">
+      <view class="al-product-head">
+        <image class="al-product-img" src="{{imageUrl}}" mode="aspectFill"></image>
+        <view class="al-product-copy">
+          <text class="al-product-title">{{form.title || '待补充商品标题'}}</text>
+          <text class="al-product-sub">{{form.subtitle || 'AI 生成副标题'}}</text>
+          <view class="row al-product-price-row">
+            <text class="al-product-price">¥{{form.price || '0'}}</text>
+            <text class="al-product-market" wx:if="{{form.marketPrice}}">市场价 ¥{{form.marketPrice}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">商品标题</text>
+        <input class="input" value="{{form.title}}" data-field="title" bindinput="onFieldInput" placeholder="请输入商品标题" placeholder-class="placeholder" maxlength="60" />
+      </view>
+      <view class="field">
+        <text class="field-label">副标题 / 一句话卖点</text>
+        <input class="input" value="{{form.subtitle}}" data-field="subtitle" bindinput="onFieldInput" placeholder="品牌 · 核心卖点" placeholder-class="placeholder" maxlength="110" />
+      </view>
+      <view class="al-two-col">
+        <view class="field al-col">
+          <text class="field-label">品牌</text>
+          <input class="input" value="{{form.brand}}" data-field="brand" bindinput="onFieldInput" placeholder="品牌名称" placeholder-class="placeholder" maxlength="40" />
+        </view>
+        <view class="field al-col">
+          <text class="field-label">分类</text>
+          <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+            <view class="picker-box"><text>{{form.category}}</text><text class="arrow">▾</text></view>
+          </picker>
+        </view>
+      </view>
+      <view class="al-two-col">
+        <view class="field al-col">
+          <text class="field-label">规格</text>
+          <input class="input" value="{{form.spec}}" data-field="spec" bindinput="onFieldInput" placeholder="如 30ml / 10袋装" placeholder-class="placeholder" maxlength="40" />
+        </view>
+        <view class="field al-col">
+          <text class="field-label">库存</text>
+          <input class="input" type="number" value="{{form.stock}}" data-field="stock" bindinput="onFieldInput" placeholder="库存数量" placeholder-class="placeholder" />
+        </view>
+      </view>
+      <view class="al-two-col">
+        <view class="field al-col">
+          <text class="field-label">销售价（元）</text>
+          <input class="input" type="digit" value="{{form.price}}" data-field="price" bindinput="onFieldInput" placeholder="0.00" placeholder-class="placeholder" />
+        </view>
+        <view class="field al-col">
+          <text class="field-label">市场参考价（元）</text>
+          <input class="input" type="digit" value="{{form.marketPrice}}" data-field="marketPrice" bindinput="onFieldInput" placeholder="0.00" placeholder-class="placeholder" />
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">标签<text class="em">用顿号或逗号分隔，最多 8 个</text></text>
+        <input class="input" value="{{form.tags}}" data-field="tags" bindinput="onFieldInput" placeholder="如：温和亲肤、日常养护" placeholder-class="placeholder" />
+      </view>
+      <view class="field al-last-field">
+        <text class="field-label">商品描述</text>
+        <textarea class="textarea al-desc" value="{{form.description}}" data-field="description" bindinput="onFieldInput" placeholder="AI 生成的商品描述，可继续润色" placeholder-class="placeholder" maxlength="2000"></textarea>
+      </view>
+    </view>
+
+    <!-- Comparison -->
+    <view class="card al-compare" wx:if="{{summary}}">
+      <view class="between">
+        <view>
+          <text class="al-head-kicker">PRICE CHECK</text>
+          <text class="al-compare-title">多平台比价参考</text>
+        </view>
+        <text class="soft-badge">{{summary.sourceLabel}}</text>
+      </view>
+      <view class="al-suggest">
+        <view class="al-suggest-copy">
+          <text class="al-suggest-label">建议上架价</text>
+          <text class="al-suggest-price">{{summary.suggestedText}}</text>
+        </view>
+        <button class="btn btn-primary btn-sm al-use-btn" bindtap="useSuggested">采用建议价</button>
+      </view>
+      <view class="al-summary-row">
+        <view class="al-summary-cell"><text>平台最低</text><text class="al-summary-strong">{{summary.lowestText}}</text></view>
+        <view class="al-summary-cell"><text>平台均价</text><text class="al-summary-strong">{{summary.averageText}}</text></view>
+        <view class="al-summary-cell"><text>平台最高</text><text class="al-summary-strong">{{summary.highestText}}</text></view>
+      </view>
+      <view class="al-compare-row" wx:for="{{compareRows}}" wx:key="index">
+        <view class="al-platform al-platform-{{item.platformKey}}">{{item.letter}}</view>
+        <view class="al-compare-info"><text class="al-compare-platform">{{item.platform}}</text><text class="al-compare-shop">{{item.shopName}}</text></view>
+        <text class="al-lowest" wx:if="{{item.isLowest}}">最低</text>
+        <text class="al-compare-price">{{item.priceText}}</text>
+      </view>
+      <text class="al-disclaimer">{{summary.disclaimer}}</text>
+    </view>
+    <view class="card al-compare" wx:else>
+      <text class="al-head-kicker">PRICE CHECK</text>
+      <text class="al-compare-title">多平台比价</text>
+      <text class="al-no-compare">本次生成未包含比价数据，可直接使用 AI 建议价上架。</text>
+    </view>
+
+    <!-- Preview -->
+    <view class="card al-preview">
+      <text class="al-head-kicker">LIVE PREVIEW</text>
+      <text class="al-compare-title">详情页设计预览</text>
+      <view class="al-preview-points" wx:if="{{points.length}}">
+        <view class="al-preview-point" wx:for="{{points}}" wx:key="index">
+          <text class="al-preview-point-icon">✦</text>
+          <text class="al-preview-point-title">{{item.title}}</text>
+          <text class="al-preview-point-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <block wx:for="{{sections}}" wx:key="index" wx:for-item="section">
+        <view class="al-preview-specs" wx:if="{{section.type === 'specs'}}">
+          <text class="al-preview-specs-title">{{section.title}}</text>
+          <view class="al-preview-spec" wx:for="{{section.items}}" wx:key="index" wx:for-item="row">
+            <text class="al-preview-spec-label">{{row.label}}</text>
+            <text class="al-preview-spec-value">{{row.value}}</text>
+          </view>
+        </view>
+      </block>
+      <text class="al-preview-note">完整详情页（品牌故事、卖点、参数、FAQ 与保障）将在发布后由 H5 商城与小程序商品页统一渲染。</text>
+    </view>
+
+    <view class="al-bottom">
+      <button class="btn btn-ghost al-bottom-btn" bindtap="back">返回</button>
+      <button class="btn btn-primary btn-lg al-bottom-btn al-bottom-main" disabled="{{saving}}" bindtap="publish">{{saving ? '正在发布…' : '确认发布上架'}}</button>
+    </view>
+    <view class="footnote">AI 生成的文案、价格与比价数据请人工核对后使用；发布后会立即出现在商城中。</view>
+  </block>
+
+  <!-- Manual / empty -->
+  <block wx:else>
+    <view class="card al-manual">
+      <text class="al-head-kicker">AI LISTING</text>
+      <text class="al-manual-title">没有待发布的商品草稿</text>
+      <text class="al-manual-desc">返回管理后台使用「扫码上架」或「拍照上架」，AI 会自动获取商品信息、生成详情页与市场价格。也可以手动输入商品名称或条码，让 AI 生成草稿。</text>
+      <view class="field">
+        <text class="field-label">商品名称 / 线索</text>
+        <input class="input" value="{{manualName}}" bindinput="manualNameInput" placeholder="例如：白桃乌龙冷泡茶 12袋" placeholder-class="placeholder" maxlength="120" />
+      </view>
+      <view class="field">
+        <text class="field-label">条码<text class="em">选填</text></text>
+        <input class="input" value="{{manualCode}}" bindinput="manualCodeInput" placeholder="商品条码 / 二维码内容" placeholder-class="placeholder" maxlength="120" />
+      </view>
+      <button class="btn btn-primary btn-block btn-lg" bindtap="manualGenerate">AI 生成商品草稿</button>
+      <button class="btn btn-ghost btn-block al-manual-back" bindtap="backHome">返回管理后台</button>
+    </view>
+  </block>
+
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-box"><view class="spinner"></view><text>AI 正在生成详情页与市场价格…</text></view>
+  </view>
+</view>

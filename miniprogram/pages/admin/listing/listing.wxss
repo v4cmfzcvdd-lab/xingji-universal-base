@@ -1,0 +1,75 @@
+.admin-listing-page { padding: 24rpx 26rpx 60rpx; }
+.al-head { margin-bottom: 20rpx; padding: 28rpx; }
+.al-head-kicker { display: block; font-size: 18rpx; letter-spacing: 4rpx; font-weight: 800; color: #BFA58F; margin-bottom: 8rpx; }
+.al-head-title { display: block; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 42rpx; font-weight: 700; color: #211A2E; line-height: 1.3; }
+.al-head-badge { font-size: 20rpx; font-weight: 700; color: #5744C9; background: #F0EDFF; border-radius: 999rpx; padding: 9rpx 18rpx; white-space: nowrap; }
+.al-head-meta { margin-top: 12rpx; }
+.al-confidence { font-size: 21rpx; font-weight: 700; color: #99631A; background: #FFF7DE; border-radius: 999rpx; padding: 7rpx 16rpx; margin-right: 12rpx; }
+.al-mode-text { font-size: 21rpx; color: #90889F; }
+.al-warn { display: flex; align-items: flex-start; margin-top: 16rpx; padding: 18rpx 20rpx; border-radius: 22rpx; background: #FFF8EA; border: 1rpx solid #F2E2C4; }
+.al-warn-icon { width: 32rpx; height: 32rpx; line-height: 32rpx; text-align: center; border-radius: 50%; background: #E8B25A; color: #FFFFFF; font-size: 21rpx; font-weight: 800; margin-right: 12rpx; flex-shrink: 0; }
+.al-warn-text { flex: 1; font-size: 22rpx; line-height: 1.65; color: #80602F; }
+.al-card { margin-bottom: 20rpx; padding: 28rpx; }
+.al-product-head { display: flex; align-items: center; padding-bottom: 24rpx; border-bottom: 1rpx dashed #F1EBE4; margin-bottom: 24rpx; }
+.al-product-img { width: 176rpx; height: 176rpx; border-radius: 28rpx; background: #F4E9DF; flex-shrink: 0; margin-right: 20rpx; }
+.al-product-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.al-product-title { font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 32rpx; font-weight: 700; color: #211A2E; line-height: 1.4; margin-bottom: 6rpx; }
+.al-product-sub { font-size: 21rpx; color: #90889F; line-height: 1.6; margin-bottom: 10rpx; }
+.al-product-price { font-size: 38rpx; font-weight: 800; color: #E8492C; letter-spacing: -1rpx; }
+.al-product-market { font-size: 21rpx; color: #B4ACBE; text-decoration: line-through; margin-left: 10rpx; }
+.al-two-col { display: flex; }
+.al-col { flex: 1; min-width: 0; }
+.al-col:first-child { margin-right: 16rpx; }
+.al-last-field { margin-bottom: 0; }
+.al-desc { height: 180rpx; }
+.al-compare { margin-bottom: 20rpx; padding: 28rpx; }
+.al-compare-title { display: block; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 36rpx; font-weight: 700; color: #211A2E; line-height: 1.35; }
+.al-suggest { display: flex; align-items: center; justify-content: space-between; padding: 22rpx 24rpx; margin: 22rpx 0 18rpx; border-radius: 28rpx; background: linear-gradient(135deg, #FFF2E9, #FFF9F3); border: 1rpx solid #FFD9C8; }
+.al-suggest-copy { display: flex; flex-direction: column; }
+.al-suggest-label { font-size: 21rpx; color: #A06C5E; font-weight: 600; margin-bottom: 2rpx; }
+.al-suggest-price { font-size: 44rpx; font-weight: 800; color: #E8492C; line-height: 1.2; }
+.al-use-btn { flex-shrink: 0; margin-left: 12rpx; }
+.al-summary-row { display: flex; margin-bottom: 20rpx; }
+.al-summary-cell { flex: 1; padding: 18rpx 12rpx; border-radius: 24rpx; background: #FBF9F6; border: 1rpx solid #F4EFE8; display: flex; flex-direction: column; align-items: center; margin-right: 12rpx; }
+.al-summary-cell:last-child { margin-right: 0; }
+.al-summary-cell text:first-child { font-size: 20rpx; color: #90889F; margin-bottom: 4rpx; }
+.al-summary-strong { font-size: 27rpx; font-weight: 800; color: #211A2E; }
+.al-compare-row { display: flex; align-items: center; padding: 16rpx 0; }
+.al-platform { width: 48rpx; height: 48rpx; line-height: 48rpx; text-align: center; border-radius: 14rpx; color: #FFFFFF; font-size: 21rpx; font-weight: 800; background: #8A8498; flex-shrink: 0; margin-right: 14rpx; }
+.al-platform-jd { background: #E23A3A; }
+.al-platform-tmall { background: #D9382B; }
+.al-platform-pdd { background: #E64A34; }
+.al-platform-douyin { background: #23222B; }
+.al-compare-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.al-compare-platform { font-size: 24rpx; font-weight: 700; color: #211A2E; }
+.al-compare-shop { font-size: 19rpx; color: #90889F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340rpx; }
+.al-lowest { font-size: 18rpx; font-weight: 700; color: #15765C; background: #E7F8F2; border-radius: 8rpx; padding: 4rpx 10rpx; margin-right: 10rpx; flex-shrink: 0; }
+.al-compare-price { font-size: 27rpx; font-weight: 800; color: #211A2E; white-space: nowrap; }
+.al-disclaimer { display: block; margin-top: 14rpx; padding-top: 16rpx; border-top: 1rpx dashed #F4EFE8; font-size: 20rpx; line-height: 1.65; color: #A9A1B2; }
+.al-no-compare { display: block; margin-top: 12rpx; font-size: 23rpx; line-height: 1.7; color: #90889F; }
+.al-preview { margin-bottom: 20rpx; padding: 28rpx; }
+.al-preview-points { display: flex; justify-content: space-between; margin: 22rpx 0 10rpx; }
+.al-preview-point { width: 31.5%; padding: 22rpx 10rpx; border-radius: 28rpx; background: linear-gradient(170deg, #FFFFFF, #FFF7F2); border: 1rpx solid #F4EFE8; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.al-preview-point-icon { width: 54rpx; height: 54rpx; line-height: 54rpx; text-align: center; border-radius: 50%; background: #FFEFE9; color: #FF5A3C; font-size: 24rpx; margin-bottom: 10rpx; }
+.al-preview-point-title { font-size: 23rpx; font-weight: 700; color: #211A2E; margin-bottom: 6rpx; }
+.al-preview-point-desc { font-size: 19rpx; line-height: 1.6; color: #90889F; }
+.al-preview-specs { margin-top: 20rpx; border: 1rpx solid #F4EFE8; border-radius: 28rpx; overflow: hidden; background: #FFFFFF; }
+.al-preview-specs-title { display: block; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 28rpx; font-weight: 700; color: #211A2E; padding: 20rpx 22rpx 8rpx; }
+.al-preview-spec { display: flex; align-items: flex-start; padding: 14rpx 22rpx; border-bottom: 1rpx solid #F7F3EE; }
+.al-preview-spec:last-child { border-bottom: 0; }
+.al-preview-spec-label { width: 150rpx; flex-shrink: 0; font-size: 21rpx; color: #90889F; }
+.al-preview-spec-value { flex: 1; font-size: 21rpx; color: #625A73; line-height: 1.6; }
+.al-preview-note { display: block; margin-top: 18rpx; font-size: 20rpx; line-height: 1.65; color: #A39AAD; }
+.al-bottom { display: flex; align-items: center; margin-top: 8rpx; }
+.al-bottom-btn { flex: 1; margin-right: 14rpx; height: 88rpx; border-radius: 28rpx; font-size: 26rpx; }
+.al-bottom-btn:last-child { margin-right: 0; }
+.al-bottom-main { flex: 2; }
+.al-success { margin: 40rpx 0 20rpx; padding: 48rpx 34rpx 36rpx; background: #FFFFFF; border-radius: 44rpx; text-align: center; box-shadow: 0 20rpx 50rpx rgba(60, 35, 20, 0.1); border: 1rpx solid #F4EFE8; }
+.al-success-icon { width: 120rpx; height: 120rpx; line-height: 120rpx; text-align: center; border-radius: 50%; background: #E7F8F2; color: #17A981; font-size: 60rpx; font-weight: 700; margin: 0 auto 22rpx; }
+.al-success-title { display: block; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 44rpx; font-weight: 700; color: #211A2E; margin-bottom: 10rpx; }
+.al-success-desc { display: block; font-size: 24rpx; line-height: 1.75; color: #90889F; margin-bottom: 32rpx; }
+.al-success-actions .btn { margin-bottom: 16rpx; }
+.al-manual { padding: 36rpx 30rpx; }
+.al-manual-title { display: block; font-family: 'Songti SC', 'STSong', Georgia, serif; font-size: 40rpx; font-weight: 700; color: #211A2E; margin-bottom: 12rpx; line-height: 1.35; }
+.al-manual-desc { display: block; font-size: 23rpx; line-height: 1.75; color: #90889F; margin-bottom: 28rpx; }
+.al-manual-back { margin-top: 16rpx; }
