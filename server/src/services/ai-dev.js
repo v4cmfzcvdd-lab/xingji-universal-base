@@ -1201,7 +1201,7 @@ function npmInvocation(args) {
   const npmCmd = path.join(path.dirname(process.execPath), 'npm.cmd');
   if (fs.existsSync(npmCmd)) {
     return {
-      command: process.env.ComSpec || 'cmd.exe',
+      command: 'cmd.exe',
       args: ['/d', '/s', '/c', `"${npmCmd}" ${args.join(' ')}`],
     };
   }
