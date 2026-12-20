@@ -23,7 +23,7 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
-    "miniprogram-ci": "^2.1.31",
+    "miniprogram-ci": "^2.1.48",
     "supertest": "^7.0.0"
   }
 }
