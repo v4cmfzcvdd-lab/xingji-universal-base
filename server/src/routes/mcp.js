@@ -36,11 +36,17 @@ function sameToken(a, b) {
   return x.length === y.length && x.length > 0 && crypto.timingSafeEqual(x, y);
 }
 function providedToken(req) {
-  const bearer = String(req.get('authorization') || '').match(/^Bearer\s+(.+)$/i);
-  if (bearer) return bearer[1].trim();
+  const authorization = String(req.get('authorization') || '');
+  if (authorization.slice(0, 7).toLowerCase() === 'bearer ') return authorization.slice(7).trim();
   if (req.query?.token) return String(req.query.token);
-  const m = req.path.match(/^\/([A-Za-z0-9_-]{20,})$/);
-  return m ? m[1] : '';
+  const segment = String(req.path || '').replace(/^\//, '');
+  if (segment.length < 20) return '';
+  for (const ch of segment) {
+    const code = ch.charCodeAt(0);
+    const ok = (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code === 95 || code === 45;
+    if (!ok) return '';
+  }
+  return segment;
 }
 
 // CORS 只影响基于浏览器的客户端；桌面端 MCP 客户端通常不发送 Origin。
