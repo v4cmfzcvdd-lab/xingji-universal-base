@@ -42,6 +42,18 @@ const loginLimiter = rateLimit({
   message: { error: '登录尝试过于频繁，请 15 分钟后再试' },
 });
 
+// Broad per-IP safety net for the public API; authentication endpoints keep
+// their tighter loginLimiter on top of this.
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: () => config.env === 'test',
+  message: { error: '请求过于频繁，请稍后再试' },
+});
+router.use(apiLimiter);
+
 function clientIp(req) {
   return req.ip || req.socket?.remoteAddress || '';
 }

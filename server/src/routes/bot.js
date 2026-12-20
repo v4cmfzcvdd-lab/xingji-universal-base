@@ -18,6 +18,12 @@ const relayLimiter = rateLimit({
   windowMs: 60 * 1000, limit: 90, standardHeaders: true, legacyHeaders: false,
   message: { error: '消息过于频繁，请稍后再试' },
 });
+const callbackLimiter = rateLimit({
+  windowMs: 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false,
+  skip: () => config.env === 'test',
+  message: 'callback rate limit exceeded',
+});
+router.use(callbackLimiter);
 
 function cut(text, max) {
   const s = String(text || '');
@@ -79,7 +85,7 @@ router.get('/wecom-bot', (req, res) => {
     const plain = decryptWecomMessage(echostr, { encodingAesKey: config.wecomBot.urlEncodingAesKey, receiveId: '' });
     return res.type('text').send(plain);
   } catch (error) {
-    return res.status(400).type('text').send(error.message);
+    return res.status(400).type('text/plain; charset=utf-8').send('回调消息解密失败');
   }
 });
 
@@ -98,7 +104,7 @@ router.post('/wecom-bot', asyncHandler(async (req, res) => {
     const plain = decryptWecomMessage(encrypted, { encodingAesKey: config.wecomBot.urlEncodingAesKey, receiveId: '' });
     payload = JSON.parse(plain);
   } catch (error) {
-    return res.status(400).type('text').send(error.message);
+    return res.status(400).type('text/plain; charset=utf-8').send('回调消息解密失败');
   }
   const incoming = parseSmartBotInbound(payload);
   if (!incoming.fromUser) return res.status(400).type('text').send('invalid message');
@@ -136,7 +142,7 @@ router.post('/wecom-bot', asyncHandler(async (req, res) => {
   const nonceStr = String(nonce || crypto.randomBytes(8).toString('hex'));
   const plaintext = buildSmartBotStreamReply({ content: String(replyContent || '').slice(0, 5500) });
   const body = buildSmartBotEncryptedReply({ plaintext, timestamp: timestampNum, nonce: nonceStr });
-  return res.type('application/json').send(body);
+  return res.json(JSON.parse(body));
 }));
 
 // ---------------------------------------------------------------------------
@@ -154,7 +160,7 @@ router.get('/wecom', (req, res) => {
     const plain = decryptWecomMessage(echostr, { encodingAesKey: config.wecom.encodingAesKey, receiveId: config.wecom.corpId });
     return res.type('text').send(plain);
   } catch (error) {
-    return res.status(400).type('text').send(error.message);
+    return res.status(400).type('text/plain; charset=utf-8').send('回调消息解密失败');
   }
 });
 
@@ -173,7 +179,7 @@ router.post('/wecom', xmlParser, asyncHandler(async (req, res) => {
     const plainXml = decryptWecomMessage(outer.encrypt, { encodingAesKey: config.wecom.encodingAesKey, receiveId: config.wecom.corpId });
     parsed = parseWecomXml(plainXml);
   } catch (error) {
-    return res.status(400).type('text').send(error.message);
+    return res.status(400).type('text/plain; charset=utf-8').send('回调消息解密失败');
   }
   if (!parsed.fromUser) return res.status(400).type('text').send('invalid message');
 
