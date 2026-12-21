@@ -1,9 +1,9 @@
 {
   "name": "xingji-universal-base",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "private": true,
-  "description": "星集通用行业应用底座 v0.1.0 + AI 定制开发助手：从星集优选 AI 商城完整源码抽离，完整保留 AI 上架、图片工作室、微信 ClawBot、运维 Agent、推三返一抽奖与商城订单等能力；v0.1.0 新增 AI 定制开发助手。",
+  "description": "星集通用行业应用底座 v0.1.1 + AI 定制开发助手：从星集优选 AI 商城完整源码抽离，完整保留 AI 上架、图片工作室、微信 ClawBot、运维 Agent、推三返一抽奖与商城订单等能力；v0.1.0 新增 AI 定制开发助手。",
   "workspaces": [
     "server",
     "web"
