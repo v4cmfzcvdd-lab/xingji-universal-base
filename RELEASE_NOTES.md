@@ -1,31 +1,57 @@
-# 星集通用行业应用底座 v0.1.0 + AI 定制开发助手
+# 星集通用行业应用底座 v0.1.1 + AI 定制开发助手
 
-首个开源版本。它不是一份轻量重写版：底座从星集优选 AI 商城的完整商城源码中抽离，完整保留商城业务能力，并新增可审计、可验证的 AI 定制开发助手。
+发布日期：2026-12-21  
+完整差异：<https://github.com/v4cmfzcvdd-lab/xingji-universal-base/compare/v0.1.0...v0.1.1>
 
-## 亮点
+v0.1.1 是 v0.1.0 之后的安全与依赖基线更新，没有新增业务功能，也没有数据库迁移。它包含了公开首日的安全加固、依赖清理和文档升级。
 
-- **完整 AI 商城底座**：H5 商城、管理后台、原生微信小程序、Express + SQLite 后端、微信登录与微信支付 APIv3 配置能力。
-- **AI 全流程上架**：条码 / 品名 / 商品照片 → 标题卖点、图片工作室（主图精修 + 3 张详情图）、详情页草稿 → 确认价格后发布。
-- **获客 · 裂变 · 复购**：邀请链接、推三返一 / 阶梯返还、满额排队抽奖、大转盘、优惠券、积分、限时特价等营销活动。
-- **微信 ClawBot 与运维 Agent**：管理员微信扫码绑定；微信内拍照上架、查库存、看日报、安全巡检与受控修复。
-- **安全与运维基线**：角色权限、审计日志、密钥只写不读、安全巡检、看门狗、每日备份、日报、登录限流。
-- **新增 AI 定制开发助手**：自然语言需求 → 真实模型生成计划 → 人工确认 → 隔离副本改代码 → 白名单 `npm test` + `npm run build` → diff 审核 → `confirm:true` 发布 → 可回滚。未配置模型、验证失败、沙箱漂移或未确认时绝不发布。
-- **远程 MCP**：`/mcp` Streamable HTTP 端点，支持 MCP 的客户端可通过一条带 token 的 URL 读取经营数据并发起受控的 AI 定制任务。
-- **多端与发布**：原生微信小程序与 `miniprogram-ci` 发布中心、企业微信 Bot、授权比价接口、部署模板与完整技术文档。
+## 安全与稳定
 
-## 版本范围
+- 启用 Helmet 内容安全策略（CSP），限制脚本 / 图片来源和连接目标。
+- 公共 API、管理 API、Bot 回调加入每 IP 每分钟 600 次的通用限流；登录等严格限流保留。
+- Bot 回调解密 / 解析失败返回通用错误；5xx 日志使用静态格式字符串。
+- MCP token 解析去除正则；AI 定制开发在 Windows 下固定调用 `cmd.exe`。
 
-- 许可证：Apache License 2.0（见 `LICENSE`）
-- 运行时：Node.js ≥ 20.9；Express + SQLite + React + Vite
-- 开源仓库不包含真实密钥、数据、客户资料、商业报价或内部交接材料
-- 微信登录 / 微信支付、AI 模型、授权比价、小程序 CI 发布、ClawBot 等需要使用者配置自己的凭据后使用
-- 未实现：退款 / 对账 / 库存预占、多租户 / 分账、MFA / 找回密码等（详见 README 的“已知限制”）
+## 依赖与 CI
 
-## 从 v0.1.0 开始
+- **`miniprogram-ci` 不再随默认安装**：它只用于真实微信小程序 CI 上传。需要时按 [docs/WECHAT_SETUP.md](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/blob/main/docs/WECHAT_SETUP.md) 单独安装 `miniprogram-ci@2.1.48`；不需要上传时完全不用安装。
+- 移除其旧版传递依赖，升级 `vite` 至 6.4.6、`terser` 至 5.51.4，npm lockfile 更新；`npm audit` 0 vulnerabilities。
+- `actions/checkout`、`actions/setup-node` 更新到 v7；CI / CodeQL 通过。
+- 65 项后端测试全部通过，Web 构建通过。
 
-- 首次开源发布
-- 建议先读取 `README.md` 的快速开始与安全章节，再阅读 `docs/DEPLOYMENT.md`、`docs/AI_DEV.md`、`docs/MCP.md`
+## 文档与体验
 
-## 安全
+- README 首屏重写：一句话定位、30 秒看懂、徽章、真实界面截图和「5 分钟本地体验」。
+- 无需微信凭据的本地演示：
 
-如发现漏洞，请不要公开提交 issue，按 `SECURITY.md` 使用 GitHub 私有漏洞报告。请不要在公开仓库中提交 `.env`、API Key、管理员密码、MCP token、真实域名或个人路径。
+```bash
+npm ci
+cp .env.example .env
+npm run build
+NODE_ENV=test SEED_DEMO=true H5_GUEST_ACCESS=true npm start
+```
+
+> 这三个开关只用于本机演示，切勿用于公网生产环境。
+
+- 英文 README、部署 / 微信接入 / 安全文档同步更新。
+
+## 从 v0.1.0 升级
+
+```bash
+git fetch --tags
+git checkout v0.1.1
+npm ci
+npm run build
+# 按原部署方式重启服务
+```
+
+- 因为依赖和 lockfile 有变更，请重新执行 `npm ci` 和构建。
+- 如果你使用真实小程序 CI 上传，升级后需要单独安装 `miniprogram-ci@2.1.48`。
+- 启用 CSP 后，如果你的二次开发加载了额外外部脚本或字体，需要调整 `server/src/app.js` 中的 CSP 策略。
+- 微信登录 / 支付 / 小程序 CI / AI 模型 / 授权比价 / 企业微信 Bot 仍需你自备真实凭据并联调；本项目不提供真实的商户凭据。
+
+## 链接
+
+- 仓库：<https://github.com/v4cmfzcvdd-lab/xingji-universal-base>
+- 文档：<https://github.com/v4cmfzcvdd-lab/xingji-universal-base/tree/main/docs>
+- 安全问题：按 [SECURITY.md](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/blob/main/SECURITY.md) 私下报告，请勿公开提交漏洞细节。
