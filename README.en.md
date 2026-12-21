@@ -1,6 +1,24 @@
-# Xingji Universal Industry Application Base v0.1.0 + AI Custom Development Assistant
+# Xingji Universal Industry Application Base v0.1.1 + AI Custom Development Assistant
 
-An open-source, self-hosted AI commerce base for the WeChat ecosystem: an **Express + SQLite** backend, a **React + Vite** H5 storefront and admin console, a native WeChat Mini Program, and built-in AI listing, image studio, WeChat ClawBot, an ops agent, referral / lottery campaigns, orders / membership / payments, and an **AI Custom Development Assistant**.
+[![CI](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/v4cmfzcvdd-lab/xingji-universal-base?sort=semver)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/releases)
+[![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
+
+> **A self-hosted AI commerce base for the WeChat ecosystem — with an auditable AI custom development assistant.**  
+> From photo or barcode to a published product, from a business question to a code change: AI works through a plan, a sandbox, tests, a diff and a human confirmation — never straight on production.
+
+**Not just another storefront template.** Extracted from a complete AI commerce codebase: an **Express + SQLite** backend, a **React + Vite** H5 storefront and admin console, a native WeChat Mini Program, AI listing, image studio, WeChat ClawBot, an ops agent, referral / lottery campaigns, orders / membership / payments, and an **AI Custom Development Assistant**.
+
+## 30-second overview
+
+- **Complete commerce stack** — storefront, admin console and Mini Program with orders, members, inventory, coupons, points, referrals, activities, WeChat login / Pay and Mini Program release.
+- **AI that does real work** — photo / barcode → title, selling points, detail design and price → human review → publish; available from the admin console and WeChat ClawBot.
+- **AI code changes with guardrails** — requirement → plan → human approval → isolated sandbox with restricted file tools → `npm test` + `npm run build` → diff review → confirm to publish → rollback.
+- **More than a chatbot** — remote `/mcp` endpoint, WeCom Bot, ops agent, watchdog, backups and audit logs.
+
+**Good fit for**: indie developers and small teams shipping commerce in the WeChat ecosystem who want AI in operations and custom development.  
+**Please note**: WeChat login, Pay, Mini Program CI release, AI models and WeCom Bot need your own accounts and real-account integration; unconfigured features return explicit errors instead of faking success.
 
 The primary documentation is in Chinese — see [README.md](README.md) and the [docs](docs/) directory.
 
@@ -17,7 +35,7 @@ The primary documentation is in Chinese — see [README.md](README.md) and the [
 - **Referral & lotteries** — pluggable activity engine (`wheel`, `lottery`, `queue`, `referral`); "refer 3, get back 1" tiers, queued lottery after the threshold, coupon / points / balance, voucher kinds.
 - **WeChat login & WeChat Pay** — official account OAuth, mini-program `jscode2session`, WeChat Pay APIv3 JSAPI prepay, `paySign`, callback verification and decryption, idempotent settlement, active order query fallback. Requires your own merchant credentials and a real-account integration test.
 - **Enterprise WeChat Bot** — intelligent bot long connection or URL callback, self-built app callback, generic relay, notification webhook, admin-confirmed identity binding.
-- **Mini Program release** — release token + scan-and-confirm page, `miniprogram-ci` upload (injecting and restoring the runtime API address), review is completed on the WeChat platform.
+- **Mini Program release** — release token + scan-and-confirm page, `miniprogram-ci` upload (install it separately when needed, see [docs/WECHAT_SETUP.md](docs/WECHAT_SETUP.md); injects and restores the runtime API address), review is completed on the WeChat platform.
 - **System settings center** — 7 groups, write-only secrets, hot-applied settings.
 - **AI Custom Development Assistant (new in v0.1.0)** — requirement → model plan → human confirm → sandboxed edits via restricted file tools → `npm test` + `npm run build` → diff review → explicit confirm to publish → rollback. See [docs/AI_DEV.md](docs/AI_DEV.md).
 - **Remote MCP (new in v0.1.0)** — a Streamable HTTP JSON-RPC 2.0 endpoint `/mcp` with read-only business data tools and the AI custom development loop. See [docs/MCP.md](docs/MCP.md).
@@ -25,13 +43,28 @@ The primary documentation is in Chinese — see [README.md](README.md) and the [
 ## Architecture
 
 - **Backend**: Node.js ≥ 20.9 (ESM), Express 4, better-sqlite3 (SQLite, WAL), JWT, helmet, express-rate-limit, sharp.
-- **Frontend**: React 18, React Router (HashRouter), Vite 5, TypeScript 5.7.
+- **Frontend**: React 18, React Router (HashRouter), Vite 6, TypeScript 5.7.
 - **Mini Program**: native WXML / WXSS / JS.
 - **Deployment**: single process, single instance; scheduler and watchdog run inside the Node process. systemd / PM2 / Nginx / external watchdog templates are in `deploy/`.
 
 ## Quick start
 
 Requires **Node.js ≥ 20.9** and npm 10+.
+
+### 5-minute local demo (no WeChat credentials required)
+
+On macOS / Linux, to preview the UI with demo data and guest access:
+
+```bash
+npm ci
+cp .env.example .env
+npm run build
+NODE_ENV=test SEED_DEMO=true H5_GUEST_ACCESS=true npm start
+```
+
+Open <http://127.0.0.1:8787/#/shop> (or the admin console at `/#/admin/login`, using `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`; change `ADMIN_PASSWORD` before the first run).
+
+> These three flags are for **local demos only**: they seed demo products / orders and test-only login paths. Do not use them in an internet-facing deployment. AI listing and AI custom development still need your own model configuration. For production, use the steps below.
 
 ```bash
 npm ci
@@ -51,7 +84,7 @@ Minimum environment variables for an internet-facing deployment:
 | `PUBLIC_BASE_URL` | Public HTTPS URL, e.g. `https://<your-domain>`. |
 | `DATA_DIR` | Runtime data directory (default `data`): SQLite, uploads, backups, AI dev sandboxes. |
 
-`PORT` defaults to `8787` and `HOST` to `127.0.0.1`. The first start only creates the admin account — no demo products or orders (test fixtures are written only when `NODE_ENV=test`). For a local H5 preview without WeChat OAuth, you may temporarily set `H5_GUEST_ACCESS=true`.
+`PORT` defaults to `8787` and `HOST` to `127.0.0.1`. In production mode the first start only creates the admin account — no demo products or orders. Demo data is written only when both `NODE_ENV=test` and `SEED_DEMO=true` are explicitly set (never for production). For a local H5 preview without WeChat OAuth, you may temporarily set `H5_GUEST_ACCESS=true`.
 
 Entry points:
 
@@ -68,7 +101,7 @@ npm run build     # tsc --noEmit + vite build
 npm run check     # both
 ```
 
-On Node 20.18 the v0.1.0 repository currently passes **65 tests** and the build. Tests use an isolated temporary `DATA_DIR` and local stubs — they do not represent a real merchant integration.
+On Node 20.18 the repository passes **65 tests** and the build. Tests use an isolated temporary `DATA_DIR` and local stubs — they do not represent a real merchant integration.
 
 ## Production notes
 
