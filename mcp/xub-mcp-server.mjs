@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 星集通用行业应用底座 v0.1.0 — 供支持 MCP 的客户端使用的 stdio 桥接
+ * 星集通用行业应用底座 v0.1.1 — 供支持 MCP 的客户端使用的 stdio 桥接
  *
  * 只使用 Node 内置能力（无第三方依赖）；通过 HTTP(S) 调用远程底座的管理员 API，
  * 把「只读经营数据 + AI 定制开发助手闭环」暴露成 MCP 工具。
@@ -260,8 +260,8 @@ async function handleMessage(message) {
       send({ jsonrpc: '2.0', id, result: {
         protocolVersion: params?.protocolVersion || '2024-11-05',
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'xingji-universal-base-mcp', version: '0.1.0' },
-        instructions: '星集通用行业应用底座 v0.1.0 + AI 定制开发助手。用 xub_status 看状态，用 xub_admin_read 读经营数据，用 xub_ai_dev_* 走完需求→计划→确认→沙箱验证→确认发布→回滚。编码任务不得绕过人工确认和发布。',
+        serverInfo: { name: 'xingji-universal-base-mcp', version: '0.1.1' },
+        instructions: '星集通用行业应用底座 v0.1.1 + AI 定制开发助手。用 xub_status 看状态，用 xub_admin_read 读经营数据，用 xub_ai_dev_* 走完需求→计划→确认→沙箱验证→确认发布→回滚。编码任务不得绕过人工确认和发布。',
       } });
       return;
     }
