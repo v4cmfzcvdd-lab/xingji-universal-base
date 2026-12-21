@@ -1,8 +1,8 @@
 # MCP 接入
 
-> 适用版本：v0.1.0。实现在 `server/src/routes/mcp.js`（远程端点）与 `mcp/xub-mcp-server.mjs`（可选 stdio 桥接）。
+> 适用版本：v0.1.x（当前 v0.1.1）。实现在 `server/src/routes/mcp.js`（远程端点）与 `mcp/xub-mcp-server.mjs`（可选 stdio 桥接）。
 
-v0.1.0 内置一个**远程 Streamable HTTP MCP 端点**，用 JSON-RPC 2.0 暴露「只读经营数据 + AI 定制开发闭环」共 10 个工具，供支持 MCP 的客户端接入。它是**无状态**的：每个请求独立鉴权，不依赖会话，也不提供服务端推送 / SSE 事件流。
+v0.1.0 起内置一个**远程 Streamable HTTP MCP 端点**，用 JSON-RPC 2.0 暴露「只读经营数据 + AI 定制开发闭环」共 10 个工具，供支持 MCP 的客户端接入。它是**无状态**的：每个请求独立鉴权，不依赖会话，也不提供服务端推送 / SSE 事件流。
 
 ---
 

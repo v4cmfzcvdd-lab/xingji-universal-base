@@ -55,8 +55,8 @@ export default function AdminReleases() {
   const feed = useFetch<ReleasesPayload>(() => api('/admin/releases', { token: adminToken() }), []);
   const releases = feed.data?.releases || [];
   const info = feed.data?.info || null;
-  const [version, setVersion] = useState('0.1.0');
-  const [note, setNote] = useState('星集优选 0.1.0 发布');
+  const [version, setVersion] = useState('0.1.1');
+  const [note, setNote] = useState('星集优选 0.1.1 发布');
   const [creating, setCreating] = useState(false);
   const [session, setSession] = useState<CreatedSession | null>(null);
   const [tick, setTick] = useState(Date.now());
@@ -152,7 +152,7 @@ export default function AdminReleases() {
           <section className="panel create-release-panel">
             <div className="panel-head"><div><p className="panel-kicker">STEP 01</p><h2><Rocket size={18} /> 创建发布任务</h2></div></div>
             <div className="form-grid">
-              <label className="field"><span>版本号 <b>*</b></span><input value={version} onChange={(e) => setVersion(e.target.value)} placeholder="0.1.0" maxLength={40} /></label>
+              <label className="field"><span>版本号 <b>*</b></span><input value={version} onChange={(e) => setVersion(e.target.value)} placeholder="0.1.1" maxLength={40} /></label>
               <label className="field"><span>发布说明</span><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="本次更新了什么？" maxLength={200} /></label>
             </div>
             <button type="button" className="btn btn-primary btn-block btn-lg" disabled={creating} onClick={createRelease}>{creating ? <><Spinner light size={17} /> 正在生成发布二维码…</> : <><QrCode size={18} /> 生成发布二维码</>}</button>

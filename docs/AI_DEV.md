@@ -1,6 +1,6 @@
 # AI 定制开发助手
 
-> 适用版本：v0.1.0。入口：管理后台 → **AI 定制开发**（`/#/admin/ai-dev`）；API 前缀：`/api/admin/ai-dev`。  
+> 适用版本：v0.1.x（当前 v0.1.1）。入口：管理后台 → **AI 定制开发**（`/#/admin/ai-dev`）；API 前缀：`/api/admin/ai-dev`。  
 > 实现位置：`server/src/services/ai-dev.js`、`server/src/routes/ai-dev.js`、`web/src/pages/admin/AdminAiDev.tsx`。
 
 AI 定制开发助手让管理员用自然语言提出定制需求：真实模型先生成一份可审阅的**改动计划**，管理员确认后在隔离副本里用受限文件工具改代码，系统自动运行 `npm test` 与 `npm run build` 并展示 diff；管理员再次确认后才写回项目源码，必要时可以回滚到发布前。

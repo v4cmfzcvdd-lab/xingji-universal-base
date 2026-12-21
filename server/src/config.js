@@ -30,7 +30,7 @@ const list = (value) => String(value || '')
 export const DEFAULT_ADMIN_USERNAME = 'admin';
 export const DEFAULT_ADMIN_PASSWORD = 'Xingji@2026';
 export const DEFAULT_JWT_SECRET = 'xingji-dev-secret-change-me-in-production';
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.1.1';
 
 const dataDir = path.resolve(ROOT_DIR, process.env.DATA_DIR || 'data');
 

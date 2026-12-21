@@ -8,5 +8,5 @@ const runtime = require('./config.runtime.js');
 module.exports = {
   BASE_URL: (runtime && runtime.BASE_URL) || 'http://127.0.0.1:8787',
   BRAND: '星集优选',
-  VERSION: '0.1.0',
+  VERSION: '0.1.1',
 };

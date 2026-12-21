@@ -1,8 +1,16 @@
-# 星集通用行业应用底座 v0.1.0 + AI 定制开发助手
+# 星集通用行业应用底座 v0.1.1 + AI 定制开发助手
 
 简体中文 | [English](README.en.md)
 
-面向微信生态的开源 AI 商城底座：**Express + SQLite** 后端，**React + Vite** 的 H5 商城与管理后台，原生微信小程序，以及内置的 AI 全流程上架、图片工作室、微信 ClawBot、运维 Agent、推三返一 / 抽奖活动、订单 / 会员 / 支付和 **AI 定制开发助手**。
+[![CI](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/v4cmfzcvdd-lab/xingji-universal-base?sort=semver)](https://github.com/v4cmfzcvdd-lab/xingji-universal-base/releases)
+[![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
+
+> **一套可自托管的微信生态 AI 商城，也是给商城装上的 AI 定制开发助手。**
+> 从拍照 / 条码到上架，从经营查询到改代码：AI 每一步都有计划、沙箱、测试、diff 和人工确认，不直接碰生产环境。
+
+**不是又一个商城模板。** 项目从完整的星集优选 AI 商城抽离：**Express + SQLite** 后端，**React + Vite** 的 H5 商城与管理后台，原生微信小程序；内置 AI 全流程上架、图片工作室、微信 ClawBot、运维 Agent、推三返一 / 抽奖活动、订单 / 会员 / 支付，以及一个 **可审计、可验证、可回滚的 AI 定制开发助手**。
 
 源码自托管：域名、数据、管理员账号和二次开发都由你自己掌控。
 
@@ -17,8 +25,21 @@
 
 > 截图使用演示数据，仅用于展示界面。
 
+## 30 秒看懂
+
+- **完整商城底座**：三端页面 + 后台，订单、会员、库存、优惠券、积分、邀请、抽奖活动、微信登录 / 支付、小程序发布，一套跑通。
+- **AI 真的能干活**：拍照 / 条码 → 标题、卖点、详情和价格 → 人工核对 → 上架；管理后台和微信 ClawBot 都能触发。
+- **AI 改代码有护栏**：自然语言需求 → 改动计划 → 人工确认 → 隔离沙箱受限改码 → `npm test` + `npm run build` → 审 diff → 确认发布 → 回滚。
+- **不只是聊天**：远程 `/mcp` 端点、企业微信 Bot、运维 Agent、看门狗、备份和审计日志已经接好。
+
+**适合**：想在微信生态里交付商城、希望把 AI 用进运营和二次开发的独立开发者 / 小团队。  
+**先说明**：微信登录、支付、小程序 CI 发布、AI 模型和企业微信 Bot 需要你自备真实账号并联调；没有配置时会明确提示，不会伪造成功。
+
+想看实际界面？[截图目录](docs/screenshots/README.md) 有 33 张真实运行截图；想马上跑起来，直接去 [5 分钟本地体验](#5-分钟本地体验无需微信凭据)。
+
 ## 目录
 
+- [30 秒看懂](#30-秒看懂)
 - [功能一览](#功能一览)
 - [架构概览](#架构概览)
 - [目录结构](#目录结构)
@@ -49,7 +70,7 @@
 | **商城订单 / 会员 / 营销** | 商品 / 分类 / 库存、购物车、结算与订单；满减 / 折扣 / 免邮券；积分、余额、邀请码与推荐关系。 |
 | **微信登录与微信支付** | 公众号 OAuth（`snsapi_base` → 一次性 ticket → 会员 JWT）、小程序 `jscode2session`；微信支付 APIv3 JSAPI 预下单、`paySign`、回调验签 + AES-256-GCM 解密 + 金额 / 商户 / AppID 校验、事务内幂等结算、主动查单兜底。需要自备真实商户凭据并联调。 |
 | **企业微信 Bot** | 企业微信智能机器人长连接（官方 SDK）或 URL 回调；自建应用回调、通用中继、通知 Webhook；身份由管理员在后台确认绑定。 |
-| **小程序发布** | 发布令牌 + 扫码确认页；生产固定走 `miniprogram-ci` 上传；上传前注入 API 地址、上传后恢复；提交审核在微信公众平台完成。 |
+| **小程序发布** | 发布令牌 + 扫码确认页；生产固定走 `miniprogram-ci` 上传（按 [docs/WECHAT_SETUP.md](docs/WECHAT_SETUP.md) 单独安装）；上传前注入 API 地址、上传后恢复；提交审核在微信公众平台完成。 |
 | **系统设置中心** | 7 组设置后台化：基础与运营、AI 与比价、小程序与发布、微信登录与支付、企业微信 Bot 与通知、安全与访问、运维、定时与看门狗；密钥只写不读，保存后热应用。 |
 | **AI 定制开发助手**（v0.1.0） | 自然语言需求 → 真实模型生成改动计划 → 人工确认 → 隔离沙箱内用受限文件工具改码 → `npm test` + `npm run build` → 审核 diff → 显式确认发布 → 回滚。 |
 | **远程 MCP**（v0.1.0） | `/mcp` Streamable HTTP（JSON-RPC 2.0）端点：只读经营数据 + AI 定制开发闭环工具。 |
@@ -57,7 +78,7 @@
 ## 架构概览
 
 ```
-H5 商城 / 管理后台（React 18 + Vite 5 + TypeScript，HashRouter）
+H5 商城 / 管理后台（React 18 + Vite 6 + TypeScript，HashRouter）
 原生微信小程序（miniprogram/）
 企业微信 Bot / 微信 ClawBot / 通知 Webhook
                          │ HTTPS / JSON
@@ -79,7 +100,7 @@ H5 商城 / 管理后台（React 18 + Vite 5 + TypeScript，HashRouter）
 | 层 | 技术 |
 |---|---|
 | 后端 | Node.js ≥ 20.9（ESM）、Express 4、better-sqlite3、jsonwebtoken、helmet、express-rate-limit、sharp、multer |
-| 前端 | React 18、React Router（HashRouter）、Vite 5、TypeScript 5.7、lucide-react、qrcode、@zxing/browser |
+| 前端 | React 18、React Router（HashRouter）、Vite 6、TypeScript 5.7、lucide-react、qrcode、@zxing/browser |
 | 小程序 | 原生 WXML / WXSS / JS（`miniprogram/`） |
 | 数据 | SQLite（WAL）、单文件数据库；上传文件与备份位于 `DATA_DIR` |
 | 测试 | `node:test` + `supertest`（独立临时 `DATA_DIR`，不触碰真实数据） |
@@ -117,6 +138,21 @@ H5 商城 / 管理后台（React 18 + Vite 5 + TypeScript，HashRouter）
 
 ## 快速开始
 
+### 5 分钟本地体验（无需微信凭据）
+
+想先看界面，不配置公众号、微信支付或 AI 模型？在 macOS / Linux 下这样启动本地演示数据和游客入口：
+
+```bash
+npm ci
+cp .env.example .env
+npm run build
+NODE_ENV=test SEED_DEMO=true H5_GUEST_ACCESS=true npm start
+```
+
+打开 <http://127.0.0.1:8787/#/shop>；管理后台为 <http://127.0.0.1:8787/#/admin/login>，账号和密码使用 `.env` 的 `ADMIN_USERNAME` / `ADMIN_PASSWORD`（首次运行前先改成自己的本地密码）。
+
+> 这三项开关仅用于**本机演示**：会写入演示商品、演示订单和测试用登录入口；**不要用于公网生产环境**。AI 上架和 AI 定制开发还需要在后台配置你自己的模型。正式部署请使用下面的生产步骤。
+
 **要求**：Node.js **≥ 20.9**（本地以 v20.18 验证）、npm 10+；生产建议 Linux + Nginx + HTTPS。无需全局安装依赖。
 
 ```bash
@@ -142,7 +178,7 @@ npm start          # 默认 http://127.0.0.1:8787
 | `DATA_DIR` | 运行时数据目录（默认 `data`，相对于仓库根目录）；SQLite、上传、备份、AI 定制沙箱都在其中。 |
 | `PORT` / `HOST` | 默认 `8787` / `127.0.0.1`；只在反向代理后监听本机即可。 |
 
-`ADMIN_USERNAME`（默认 `admin`）、`ADMIN_NAME` 可选。**首次启动只创建管理员账号**，不写入演示商品、订单或游客账号（只有 `NODE_ENV=test` 的自动化测试会写测试夹具）。
+`ADMIN_USERNAME`（默认 `admin`）、`ADMIN_NAME` 可选。**生产模式首次启动只创建管理员账号**，不写入演示商品、订单或游客账号；只有 `NODE_ENV=test` 且显式设置 `SEED_DEMO=true` 时才会写入本地演示数据（勿用于生产）。
 
 本地浏览器预览 H5 商城可在 `.env` 中临时设置 `H5_GUEST_ACCESS=true`（普通浏览器以游客身份进入商城）；正式上线并启用微信公众号授权登录前请改回 `false`。
 
@@ -175,7 +211,7 @@ npm run build     # tsc --noEmit + vite build
 npm run check     # 两者依次执行
 ```
 
-- 在 Node.js 20.18 下，v0.1.0 仓库当前 `npm test` **65 项全部通过**，`npm run build` 通过；实际结果以 CI 为准。
+- 在 Node.js 20.18 下，`npm test` 的 **65 项测试全部通过**，`npm run build` 通过；实际结果以 CI 为准。
 - 测试使用独立的临时 `DATA_DIR` 与本地 stub（微信接口、支付回调、比价上游、模型响应等），不访问真实商户、不会写入你的数据库。
 - `NODE_ENV=test` 专属夹具（游客登录、模拟支付、模拟比价、Bot 模拟器、活动模拟好友、mock 发布、AI stub）在生产环境不启用，生产不提供 `/pay` 模拟接口。
 - 真实微信登录 / 支付只在自动化测试中用本地自生成 RSA 密钥与 stub 接口验证代码路径，**不代表已完成真实商户联调**。上线前必须用真实账号完成联调（见「已知限制」）。
