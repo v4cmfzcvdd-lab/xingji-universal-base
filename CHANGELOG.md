@@ -2,6 +2,30 @@
 
 本文件记录星集通用行业应用底座的公开版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；版本号遵循语义化版本（SemVer），0.x 阶段接口仍可能调整。
 
+## [0.1.1] - 2026-12-21
+
+安全与依赖基线更新；没有新增业务功能，也没有数据库迁移。
+
+### 安全
+
+- 启用 Helmet 内容安全策略（CSP）：图片允许 `self` / `data:` / `blob:` / `https:`，连接允许 `self` / `ws:` / `wss:`；如果二次开发加载了额外外部脚本或字体，需要相应调整 `server/src/app.js` 的策略。
+- 公共 API、管理 API、Bot 回调增加每 IP 每分钟 600 次的通用限流；登录等原有严格限流继续保留。
+- Bot 回调解密 / 解析失败时返回通用错误，不再回显异常文本；5xx 日志改为静态格式字符串。
+- MCP token 解析不再使用正则；AI 定制开发的 Windows 命令调用固定使用 `cmd.exe`，不读取 `ComSpec` 环境变量。
+
+### 依赖与 CI
+
+- 从默认依赖中移除 `server` 的 devDependency `miniprogram-ci`，不再把其旧版 Babel / lodash / protobufjs / request 等传递依赖带入默认安装；真实微信 CI 上传按 [docs/WECHAT_SETUP.md](docs/WECHAT_SETUP.md) 单独安装 `miniprogram-ci@2.1.48`。
+- `npm audit`（含开发依赖）归零：升级 `vite` 至 6.4.6、`terser` 至 5.51.4，并更新 npm 小版本依赖组和 npm lockfile。
+- 更新 CI 的 `actions/checkout` 与 `actions/setup-node` 至 v7。
+- 回归验证：65 项后端测试全部通过，`npm run build` 通过。
+
+### 文档
+
+- 重写 README 首屏：一句话定位、30 秒看懂、CI / CodeQL / Release / License 徽章、真实界面截图，以及无需微信凭据的 5 分钟本地体验步骤。
+- 同步更新英文 README，补充安装提示与版本说明；修正文档中的 Vite 版本描述。
+- 更新部署、微信接入、安全文档中关于 `miniprogram-ci` 按需安装的说明。
+
 ## [0.1.0] - 2026-12-19
 
 首个开源版本。
